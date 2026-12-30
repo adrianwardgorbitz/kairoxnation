@@ -2,7 +2,7 @@ window.KAIROX_SESSION = {
   // Actualizar cada semana con el ponente que pase Adrian.
   speaker: "Jesús De Paz",
   title: "Despierta el líder que hay en ti",
-  // 15:00 España. Cambiar fecha y offset si cambia el horario de verano/invierno.
+  // 15:00 España en invierno = 14:00 UTC = 9:00 Perú. Actualizar cada semana; si la fecha pasa, la página calcula sola el miércoles siguiente a las 14:00 UTC.
   startsAt: "2027-01-06T15:00:00+01:00",
   durationMinutes: 60,
   meetUrl: "https://meet.google.com/ztt-kfdf-tpn",

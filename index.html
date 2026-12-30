@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-PE">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -127,39 +127,35 @@
     const $ = id => document.getElementById(id);
     if (window.KAIROX_ASSETS) { $('brandLogo').src = KAIROX_ASSETS.logo; $('favicon').href = KAIROX_ASSETS.logo; $('flyer').src = KAIROX_ASSETS.flyer; }
 
-    function nextWednesdayMadrid(from = new Date()) {
-      // Próximo miércoles 15:00 Europe/Madrid, calculado sin depender de la zona del visitante.
-      const fmt = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Madrid', year:'numeric', month:'2-digit', day:'2-digit', weekday:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
-      let cursor = new Date(from.getTime());
-      for (let i = 0; i < 10; i++) {
-        const parts = Object.fromEntries(fmt.formatToParts(cursor).map(p => [p.type, p.value]));
-        if (parts.weekday === 'Wed') {
-          const local = `${parts.year}-${parts.month}-${parts.day}T15:00:00`;
-          const guess = new Date(local + 'Z');
-          const madrid = new Date(guess.toLocaleString('en-US', {timeZone:'Europe/Madrid'}));
-          const utc = new Date(guess.toLocaleString('en-US', {timeZone:'UTC'}));
-          const target = new Date(guess.getTime() + (utc - madrid));
-          if (target > from) return target;
-        }
-        cursor = new Date(cursor.getTime() + 86400000);
-      }
-      return new Date(from.getTime() + 7 * 86400000);
+    function nextSessionUtc(from = new Date()) {
+      // La sesión es siempre miércoles 9:00 en Perú = 14:00 UTC (Perú no cambia de hora).
+      // Así la hora de España se ajusta sola en verano y la fecha nunca se congela.
+      const d = new Date(from.getTime());
+      const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 14, 0, 0));
+      let add = (3 - t.getUTCDay() + 7) % 7;
+      if (add === 0 && t.getTime() <= d.getTime()) add = 7;
+      t.setUTCDate(t.getUTCDate() + add);
+      return t;
     }
 
     let startsAt = new Date(cfg.startsAt);
     let speaker = cfg.speaker || 'Próxima sesión en vivo';
     let title = cfg.title || 'Inteligencia Emocional';
+    if (cfg.flyer) {
+      // Si el flyer de config existe se usa; si no, se queda el que viene incrustado en assets-data.js.
+      const probe = new Image();
+      probe.onload = () => { $('flyer').src = cfg.flyer; };
+      probe.src = cfg.flyer;
+    }
     if (isNaN(startsAt) || startsAt.getTime() + (cfg.durationMinutes || 60) * 60000 < Date.now()) {
-      startsAt = nextWednesdayMadrid();
+      startsAt = nextSessionUtc();
       speaker = 'Próxima sesión en vivo';
       title = 'Inteligencia Emocional';
       $('flyer').closest('.flyer').style.display = 'none';
-    } else if (cfg.flyer && !cfg.flyer.endsWith('.jpg')) {
-      $('flyer').src = cfg.flyer;
     }
     $('speaker').textContent = speaker;
     $('sessionTitle').textContent = '“' + title + '”';
-    $('sessionDate').textContent = new Intl.DateTimeFormat('es', {timeZone:'Europe/Madrid', weekday:'long', day:'numeric', month:'long', year:'numeric'}).format(startsAt).replace(/^./, c => c.toUpperCase());
+    $('sessionDate').textContent = new Intl.DateTimeFormat('es', {timeZone:'Europe/Madrid', weekday:'long', day:'numeric', month:'long', year:'numeric'}).format(startsAt).replace(/,\s*/, ' ').replace(/^./, c => c.toUpperCase());
     if (cfg.youtubeUrl) $('youtubeBtn').href = cfg.youtubeUrl;
 
     const zones = [['México','America/Mexico_City'],['Perú','America/Lima'],['Miami','America/New_York'],['Colombia','America/Bogota'],['Argentina','America/Argentina/Buenos_Aires'],['España','Europe/Madrid']];
@@ -198,15 +194,15 @@
       if (cfg.meetUrl) window.open(cfg.meetUrl, '_blank', 'noopener');
 
       if (!email && !name) {
-        status.textContent = 'Te abrimos el Meet. Si quieres avisos de la siguiente sesión, déjanos tu correo.';
+        status.textContent = 'Te abrimos el Meet. Si quieres el aviso de la próxima sesión, deja tu nombre y correo y marca la casilla.';
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        status.textContent = 'Te abrimos el Meet. Revisa tu correo para quedar registrado.';
+        status.textContent = 'Ese correo no parece válido, así que no quedaste en la lista. Te abrimos el Meet igualmente.';
         return;
       }
       if (!consent) {
-        status.textContent = 'Te abrimos el Meet. Marca la casilla para recibir avisos por correo.';
+        status.textContent = 'Sin marcar la casilla no podemos guardarte en la lista. Te abrimos el Meet igualmente.';
         return;
       }
       if (!brevo.action) {
