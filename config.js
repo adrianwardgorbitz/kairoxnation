@@ -1,0 +1,27 @@
+window.KAIROX_SESSION = {
+  // Actualizar cada semana con el ponente que pase Adrian.
+  speaker: "Jesús De Paz",
+  title: "Despierta el líder que hay en ti",
+  // 15:00 España. Cambiar fecha y offset si cambia el horario de verano/invierno.
+  startsAt: "2027-01-06T15:00:00+01:00",
+  durationMinutes: 60,
+  meetUrl: "https://meet.google.com/ztt-kfdf-tpn",
+  flyer: "assets/flyer-jesus-de-paz.jpg",
+  youtubeUrl: "https://www.youtube.com/channel/UCOI9FL3pfipc1tiRUuODx2g"
+};
+
+window.KAIROX_BREVO = {
+  // Formulario Brevo «InteligenciaEmocional» -> lista «Inteligencia Emocional» #8.
+  action: "https://76a6f6b9.sibforms.com/serve/MUIFAN2LM-IEbbSytUjPViZBZObmZZRyS-3rq4ErwCkQ-v_Av5YDel9fLTcAgjzJnGdv4ZUInaksjcGMJZfibrx-BVEa3s37gApvPvenx_IqmegKxIWKsVwMBCuizJYS7v6kBEu6iXgt3cKdP0NXEl_awsS0EwIONbPL8afZVCeB7BnC4yRTOMnJ-PezVcgOGGbxct8jhRsbLmKLIw==",
+  method: "POST",
+  fields: {
+    name: "NOMBRE",
+    email: "EMAIL",
+    country: "PAIS",
+    consent: "OPT_IN"
+  },
+  hidden: {
+    email_address_check: "",
+    locale: "es"
+  }
+};
