@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contador de bebidas vendidas | KairoX Nation</title>
+  <meta name="description" content="Contador en directo de bebidas vendidas, cajas y valor acumulado de KairoX Nation.">
+  <link rel="canonical" href="https://kairoxnation.com/contador/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contador de bebidas vendidas | KairoX Nation">
+  <meta property="og:description" content="Contador en directo de bebidas vendidas, cajas y valor acumulado de KairoX Nation.">
+  <meta property="og:url" content="https://kairoxnation.com/contador/">
+  <meta name="theme-color" content="#04121f">
+  <link rel="icon" id="favicon" href="">
+  <style>
+    :root{--bg:#04121f;--text:#f4fbff;--muted:#b9d6e8;--teal:#00b4c8;--line:rgba(120,220,245,.22);--radius:24px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at 85% -5%,rgba(0,180,200,.34),transparent 34rem),radial-gradient(circle at -10% 38%,rgba(0,122,153,.28),transparent 30rem),var(--bg);color:var(--text);line-height:1.5;min-height:100vh}
+    a{color:inherit}.wrap{width:min(1120px,100% - 32px);margin:auto}
+    .nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(4,18,31,.82);border-bottom:1px solid var(--line)}
+    .navin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:900;letter-spacing:.02em}
+    .brand img{height:40px;width:auto;object-fit:contain;background:none}
+    .brand span{line-height:1;display:inline-block}
+    .brand small{display:block;letter-spacing:.3em;font-size:.62rem;background:linear-gradient(90deg,#00d4ec,#007a99);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .navlinks{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .navlinks a{text-decoration:none;font-weight:800;font-size:.92rem;padding:9px 13px;border-radius:999px;border:1px solid transparent;color:var(--muted)}
+    .navlinks a:hover,.navlinks a[aria-current="page"]{border-color:var(--line);background:rgba(0,180,200,.12);color:#fff}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 22px;background:linear-gradient(135deg,#00c8df,#007a99);color:white;font-weight:900;text-decoration:none;cursor:pointer;box-shadow:0 12px 34px rgba(0,180,200,.28);font-size:1rem}
+    .btn:hover{filter:brightness(1.08)}.btn.secondary{background:rgba(255,255,255,.08);border:1px solid var(--line);box-shadow:none}
+    .hero{padding:42px 0 8px}.eyebrow{display:inline-flex;border:1px solid var(--line);background:rgba(0,180,200,.12);color:#8ee9f7;border-radius:999px;padding:8px 13px;font-weight:800;font-size:.86rem}
+    h1{font-size:clamp(2.5rem,9vw,5.4rem);line-height:.96;letter-spacing:-.05em;margin:20px 0 14px;max-width:900px}
+    h1 .accent{display:block;color:#19c7e8}
+    .lead{font-size:clamp(1.08rem,3.4vw,1.4rem);color:var(--muted);max-width:760px;margin:0 0 18px}
+    .updated{color:#8ee9f7;font-weight:900;margin:0 0 26px}
+    .export-btn{margin-top:18px;font-size:.92rem;padding:12px 18px}
+    .card ol li.row-extra{display:none}
+    .card ol li.row-extra.show{display:grid}
+    .more-btn{margin-top:14px;width:100%;padding:13px 18px;font-size:.92rem}
+    #ingresosGrid[hidden]{display:none}
+    .resources{margin:8px 0 34px}
+    .resources h2{margin:0 0 16px;font-size:clamp(1.3rem,4.4vw,1.8rem)}
+    .resources .card h3{margin:0 0 8px;font-size:1.1rem}
+    .resources .card .btn{margin-top:14px}
+    .period-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 26px}
+    .period-row .updated{margin:0}
+    #periodSelect{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-weight:800;font-size:.9rem;font-family:inherit}
+    #periodSelect[hidden]{display:none}
+    #periodSelect option{background:#062338;color:#fff}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding-bottom:42px}
+    .card{background:linear-gradient(160deg,rgba(10,45,73,.94),rgba(5,27,45,.94));border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+    .cat{color:#8ee9f7;font-size:.76rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+    .card h2{font-size:clamp(1.55rem,5vw,2.15rem);line-height:1.08;margin:8px 0 8px}
+    .desc{color:var(--muted);margin:0 0 20px}
+    ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+    li{display:flex;align-items:center;gap:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:16px;padding:13px 15px}
+    .rank{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#00c8df,#007a99);font-weight:900}
+    li:nth-child(1) .rank{background:linear-gradient(135deg,#ffd166,#f59e0b);color:#231600}
+    li:nth-child(2) .rank{background:linear-gradient(135deg,#e5f6ff,#9fc7d9);color:#062033}
+    li:nth-child(3) .rank{background:linear-gradient(135deg,#f0b27a,#b96a32);color:#2a1400}
+    .person{flex:1;min-width:0}.person b{display:block;overflow-wrap:anywhere}.person span{color:var(--muted);font-size:.9rem}
+    .dato{font-weight:900;color:#8ee9f7;text-align:right;overflow-wrap:anywhere}
+    .move{font-weight:900;font-size:.85rem;white-space:nowrap}.move.up{color:#3ddc97}.move.down{color:#ff8fa3}.move.new{color:#ffd166}.move.same{color:var(--muted)}.pending{border:1px dashed rgba(120,220,245,.42);border-radius:18px;padding:28px 20px;text-align:center;background:rgba(0,180,200,.07)}
+    .pending b{display:block;font-size:1.35rem;margin-bottom:8px}.pending p{color:var(--muted);margin:0}
+    .pro-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 18px}
+    .pro-counts{display:flex;flex-wrap:wrap;gap:8px}
+    .pro-count{border:1px solid var(--line);background:rgba(0,180,200,.12);border-radius:999px;padding:8px 13px;font-weight:900;color:#8ee9f7}
+    .pro-search{flex:1 1 260px;display:flex;gap:10px;align-items:center}
+    .pro-search input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.07);color:var(--text);padding:13px 17px;font:inherit;font-weight:700;outline:none}
+    .pro-search input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,180,200,.22)}
+    .pro-search input::placeholder{color:var(--muted)}
+    .pro-result{color:var(--muted);font-weight:800;white-space:nowrap}
+    #proGrid{grid-template-columns:2fr 1fr 1fr;align-items:start}
+    .pro-list{max-height:72vh;overflow:auto;padding-right:4px;scrollbar-width:thin}
+    .pro1-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    .pro-list li{padding:10px 12px;gap:10px;border-radius:13px}
+    .pro-list .rank{width:32px;height:32px;flex-basis:32px;font-size:.85rem}
+    .pro-list .person b{font-size:.94rem;line-height:1.25}
+    .pro-empty-search{display:none;border:1px dashed rgba(120,220,245,.42);border-radius:16px;padding:20px;text-align:center;color:var(--muted);font-weight:800}
+    .pro-hidden{display:none !important}
+    .pro-expand{width:100%;margin-top:14px;padding:13px 18px}
+    .pro-total{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-weight:900;color:#8ee9f7;font-size:1.05rem}
+    footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted)}
+    footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    @media(max-width:820px){.actions{flex-wrap:nowrap;gap:10px}.actions .btn{flex:1 1 0;min-width:0;padding:13px 10px;font-size:.9rem;white-space:nowrap}.grid,#proGrid{grid-template-columns:1fr !important}.pro1-list{grid-template-columns:1fr}.pro-list{max-height:68vh}.pro-search{flex-basis:100%}.hero{padding-top:28px}.navlinks a{padding:8px 10px;font-size:.86rem}li{gap:8px;padding:10px 11px}.card ol li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"rank person dato" "rank move dato";column-gap:9px;row-gap:1px;align-items:center}.card ol li .rank{grid-area:rank;width:28px;height:28px;flex-basis:28px;font-size:.8rem;align-self:center}.card ol li .person{grid-area:person}.card ol li .person b{font-size:.9rem;line-height:1.2;overflow-wrap:break-word;hyphens:none}.card ol li .person span{font-size:.82rem}.card ol li .move{grid-area:move;font-size:.72rem;white-space:nowrap}.card ol li .dato{grid-area:dato;font-size:.86rem;white-space:nowrap;text-align:right;align-self:center;overflow-wrap:normal;max-width:none}}
+
+    .navin{position:relative}
+    .navright{display:flex;align-items:center;gap:8px}
+    .burger{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.06);display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;padding:0}
+    .burger span{display:block;width:15px;height:1.5px;background:#dff7ff;border-radius:2px;transition:transform .18s,opacity .18s}
+    .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+    .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+    .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+    .menu{position:absolute;top:calc(100% + 6px);right:0;z-index:25;min-width:196px;display:flex;flex-direction:column;gap:1px;padding:6px;background:#08243a;border:1px solid var(--line);border-radius:13px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+    .menu[hidden]{display:none}
+    .menu a{display:block;padding:9px 11px;border-radius:8px;font-weight:700;font-size:.85rem;text-decoration:none;color:#dff7ff;white-space:nowrap}
+    .menu a:hover{background:rgba(0,180,200,.15)}
+    .menu a[aria-current="page"]{color:#8ee9f7}
+      h1,h2,h3,h4,.brand span,.eyebrow{font-family:"Montserrat",Inter,ui-sans-serif,system-ui,sans-serif}
+
+    /* Contador de KairoX Nation (compartido) */
+    .brand .since{display:block;margin:0;font-size:.5rem;font-weight:900;letter-spacing:.24em;text-transform:uppercase;color:#8ee9f7}
+    .counter{display:flex;align-items:center;min-width:0}
+    .counter[hidden]{display:none}
+    .counter-row{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;grid-auto-flow:column;justify-items:center;align-items:baseline;gap:4px 22px}
+    .counter-main,.counter-stats,.counter-stat{display:contents}
+    .counter-number{display:inline-flex;align-items:center;gap:.04em;font-size:clamp(1rem,1.7vw,1.3rem);font-weight:900;line-height:1;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+    .counter-lead{display:inline-block}
+    .counter-flip{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:.8em;height:1.06em;padding:0 .08em;margin-left:.06em;border-radius:.12em;background:linear-gradient(180deg,#12505f,#07242d);border:1px solid rgba(142,233,247,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);position:relative;color:#fff;line-height:1}
+    .counter-flip.tick{animation:flipTick .16s ease-out}
+    @keyframes flipTick{0%{transform:translateY(-38%);opacity:.25}100%{transform:translateY(0);opacity:1}}
+    .counter-unit{white-space:nowrap;text-align:center;font-size:.58rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#8ee9f7}
+    .counter-stat strong{display:inline-flex;align-items:center;gap:.04em;font-size:clamp(.85rem,1.4vw,1.05rem);font-weight:900;color:#fff;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+    .counter-stat span{display:block;margin:0;max-width:none;white-space:nowrap;text-align:center;font-size:.5rem;font-weight:800;line-height:1.15;letter-spacing:.07em;text-transform:uppercase;color:#8ee9f7}
+    .counter-stat strong .counter-lead{display:inline-block;margin:0;font-size:inherit;font-weight:inherit;line-height:1;letter-spacing:inherit;text-transform:none;white-space:nowrap;color:#fff}
+    .counter-stat strong .counter-flip{margin-left:.05em;font-size:inherit;font-weight:inherit;letter-spacing:inherit;text-transform:none;white-space:nowrap;color:#fff}
+    @media(max-width:820px){
+      .navin{flex-wrap:nowrap;gap:10px}
+      .brand,.navright{flex:0 0 auto}
+      .brand .since{display:none}
+      .counter{order:0;width:auto;flex:1 1 auto;min-width:0;justify-content:center}
+      .counter-row{grid-template-columns:auto auto;gap:3px 16px}
+      .counter-number{font-size:clamp(.72rem,3.4vw,1rem);letter-spacing:-.03em}
+      .counter-stat strong{font-size:clamp(.66rem,3vw,.92rem)}
+      .counter-unit,.counter-stat span{font-size:clamp(.34rem,1.9vw,.5rem);letter-spacing:.04em}
+      .counter-flip{min-width:.76em;padding:0 .04em;margin-left:.04em}
+    }
+    @media(max-width:359px){
+      .navin{flex-wrap:wrap;row-gap:6px}
+      .counter{order:3;flex:0 0 100%;width:100%;justify-content:center;border-top:1px solid var(--line);padding-top:6px}
+      .counter-number{font-size:1rem}
+      .counter-stat strong{font-size:.9rem}
+      .counter-unit,.counter-stat span{font-size:.5rem}
+    }
+
+    /* Pagina del contador: la cifra en grande */
+    body{overflow-x:hidden}
+    .counter-page{min-height:calc(100vh - 96px);display:flex;align-items:center;justify-content:center;padding:30px 0 60px}
+    .counter-hero{width:100%;text-align:center}
+    .counter-big{justify-content:center;width:100%}
+    .counter-big .counter-stats{display:none}
+    .counter-big .counter-row{gap:clamp(18px,4.5vw,58px)}
+    .counter-big .counter-number{font-size:clamp(2.7rem,10.5vw,7rem);letter-spacing:-.03em}
+    .counter-big .counter-unit{font-size:clamp(.78rem,1.9vw,1.3rem);letter-spacing:.22em}
+    .counter-big .counter-stat strong{font-size:clamp(1.7rem,6vw,3.8rem)}
+    .counter-big .counter-stat span{font-size:clamp(.6rem,1.35vw,.92rem);letter-spacing:.1em}
+    .counter-big .counter-flip{border-width:2px;border-radius:.1em;padding:0 .1em;margin-left:.06em}
+    .counter-derived{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:8px clamp(16px,3vw,34px);margin:clamp(18px,3.2vw,36px) 0 0}
+    .counter-derived span{font-size:clamp(.68rem,1.45vw,.95rem);font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#8ee9f7}
+    .counter-derived strong{font-size:clamp(1.15rem,3.4vw,2.4rem);font-weight:900;letter-spacing:.01em;color:#fff;font-variant-numeric:tabular-nums;margin-right:.35em}
+    @media(max-width:640px){
+      .counter-page{min-height:calc(100vh - 88px);padding:22px 0 48px}
+      .counter-big .counter-row{grid-auto-flow:row;grid-template-columns:1fr;grid-template-rows:auto auto;row-gap:6px;justify-items:center}
+      .counter-big .counter-stat strong{margin-top:22px}
+    }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <script>if(location.protocol==="http:"){location.replace("https://"+location.host+location.pathname+location.search+location.hash);}</script>
+<body>
+  <header class="nav"><div class="wrap navin">
+    <a class="brand" href="../" aria-label="KairoX Nation"><img id="brandLogo" alt="Logo KairoX"><span class="since">Desde 2011</span></a>
+    <div class="navright">
+      <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+
+    <nav class="menu" id="menu" hidden aria-label="Secciones">
+      <a href="../">Inteligencia Emocional</a>
+      <a href="../videos/">Videos</a>
+      <a href="../ranking/">Ranking del periodo</a>
+      <a href="../contador/" aria-current="page">Contador</a>
+      <a href="../recursos/">Recursos</a>
+      <a href="../hall-de-la-fama/">Hall de la Fama</a>
+      <a href="../privacidad.html">Privacidad</a>
+    </nav>
+  </div>
+</header>
+
+  <main class="wrap counter-page">
+    <section class="counter-hero" aria-label="Acumulado de KairoX Nation">
+      <div class="counter counter-big" id="counter" hidden>
+        <div class="counter-row">
+          <div class="counter-main">
+            <strong class="counter-number" id="counterNumber"><span class="counter-lead" id="counterLead">0</span><span class="counter-flip" id="counterFlip">0</span></strong>
+            <span class="counter-unit" id="counterUnit">bebidas vendidas</span>
+          </div>
+          <div class="counter-stats" id="counterStats"></div>
+        </div>
+      </div>
+      <div class="counter-derived">
+        <span><strong id="cajasNum">&mdash;</strong>cajas</span>
+        <span><strong id="dolaresNum">$&mdash;</strong>acumulado</span>
+      </div>
+    </section>
+  </main>
+
+
+<script>
+(function () {
+  var b = document.getElementById('burger'), m = document.getElementById('menu');
+  if (!b || !m) return;
+  function set(open) {
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    m.hidden = !open;
+  }
+  b.addEventListener('click', function (e) { e.stopPropagation(); set(m.hidden); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  m.addEventListener('click', function (e) { if (e.target.tagName === 'A') set(false); });
+  document.addEventListener('click', function (e) {
+    if (!m.hidden && !m.contains(e.target) && e.target !== b && !b.contains(e.target)) set(false);
+  });
+})();
+</script>
+  <script src="../assets-data.js"></script>
+  <script>try{var l=document.getElementById("brandLogo");if(l&&window.KAIROX_ASSETS&&window.KAIROX_ASSETS.logo)l.src=window.KAIROX_ASSETS.logo;}catch(e){}</script>
+  <script src="../config.js"></script>
+  <script src="../counter.js"></script>
+  <script>
+  // Cajas y dolares salen de la misma cifra que pinta counter.js:
+  // 1 caja = 28 sticks, 1 punto = 20 sticks, 1 dolar = 2 puntos -> 1 caja = 40 dolares.
+  (function () {
+    var num = document.getElementById('counterNumber');
+    var cajasEl = document.getElementById('cajasNum');
+    var dolEl = document.getElementById('dolaresNum');
+    if (!num || !cajasEl || !dolEl) return;
+    var fmt = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 });
+    var last = null;
+    function paint() {
+      var digits = (num.textContent || '').replace(/[^0-9]/g, '');
+      if (!digits) return;
+      var sticks = Number(digits);
+      if (!isFinite(sticks) || sticks === last) return;
+      last = sticks;
+      var cajas = sticks / 28;
+      cajasEl.textContent = fmt.format(Math.round(cajas));
+      dolEl.textContent = '$' + fmt.format(Math.round(cajas * 40));
+    }
+    paint();
+    setInterval(paint, 500);
+    if (window.MutationObserver) {
+      new MutationObserver(paint).observe(num, { childList: true, subtree: true, characterData: true });
+    }
+  })();
+  </script>
+</body>
+</html>
