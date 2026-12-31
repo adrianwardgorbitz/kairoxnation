@@ -168,6 +168,8 @@
       }
 
       function periodLabel(data) {
+        var parts = periodParts(data);
+        if (parts.numero && parts.anio) return "Periodo " + parts.numero + " \u00B7 " + parts.anio;
         return String(data.periodo || "").replace(/-\d{4}/, "");
       }
 
@@ -177,7 +179,9 @@
 
       function periodLine(data, closed) {
         var parts = [];
+        var info = periodParts(data);
         if (data.periodo) parts.push(periodLabel(data));
+        if (info.semanas) parts.push("semanas " + info.semanas);
         if (closed) parts.push("periodo cerrado");
         if (data.actualizado) parts.push("actualizado " + updatedLabel(data));
         return parts.length ? parts.join(" \u00B7 ") + "." : "";
