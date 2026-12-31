@@ -37,6 +37,10 @@
     .card ol li.row-extra.show{display:grid}
     .more-btn{margin-top:14px;width:100%;padding:13px 18px;font-size:.92rem}
     #ingresosGrid[hidden]{display:none}
+    .resources{margin:8px 0 34px}
+    .resources h2{margin:0 0 16px;font-size:clamp(1.3rem,4.4vw,1.8rem)}
+    .resources .card h3{margin:0 0 8px;font-size:1.1rem}
+    .resources .card .btn{margin-top:14px}
     .period-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 26px}
     .period-row .updated{margin:0}
     #periodSelect{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-weight:800;font-size:.9rem;font-family:inherit}
@@ -92,7 +96,11 @@
     .menu a{display:block;padding:9px 11px;border-radius:8px;font-weight:700;font-size:.85rem;text-decoration:none;color:#dff7ff;white-space:nowrap}
     .menu a:hover{background:rgba(0,180,200,.15)}
     .menu a[aria-current="page"]{color:#8ee9f7}
-  </style>
+      h1,h2,h3,h4,.brand span,.eyebrow{font-family:"Montserrat",Inter,ui-sans-serif,system-ui,sans-serif}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
   <header class="nav"><div class="wrap navin">
@@ -141,6 +149,17 @@
     <section class="grid" id="proGrid" aria-label="Tabla Pro 1 2 3"></section>
     </div>
     <section class="grid" id="ingresosGrid" aria-label="Top de ingresos" hidden></section>
+
+    <section class="resources" aria-label="Recursos y herramientas">
+      <h2>Recursos y herramientas</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Instinct</h3>
+          <p class="desc">Tu asistente personal: organiza tu día, tus mensajes y tus pendientes en un solo lugar.</p>
+          <a class="btn secondary" href="https://app.instinct.com/invite?t=kairox-web-adrian" target="_blank" rel="noopener">Abrir Instinct</a>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer><div class="wrap"><span>KairoX Nation · Ranking del periodo</span><span><a href="../">Inteligencia Emocional</a> · <a href="../videos/">Videos</a> · <a href="../hall-de-la-fama/">Hall de la Fama</a> · <a href="../privacidad.html">Privacidad</a></span></div></footer>
