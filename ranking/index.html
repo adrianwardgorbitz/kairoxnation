@@ -416,7 +416,9 @@
         }
         gridIng.hidden = false;
         var card = el("article", "card");
-        var periodTag = periodLabel(data);
+        var ingNumber = String(table.periodo || "").replace(/^periodo\s*/i, "").replace(/-\d{4}$/i, "").trim();
+        var periodTag = ingNumber ? "Periodo " + ingNumber + (table.anio ? " \u00B7 " + table.anio : "") : periodLabel(data);
+        var exportData = ingNumber ? { periodo: "Periodo " + ingNumber + (table.anio ? "-" + table.anio : ""), actualizado: table.actualizado || data.actualizado } : data;
         card.appendChild(el("div", "cat", (periodTag ? periodTag + " \u00B7 " : "") + "Top 20"));
         card.appendChild(el("h2", "", table.titulo || "Top de ingresos"));
         if (table.descripcion) card.appendChild(el("p", "desc", table.descripcion));
@@ -430,7 +432,7 @@
           list.appendChild(item);
         });
         card.appendChild(list);
-        var csvBtn = exportButton(table.titulo || "Top de ingresos", people, data, closed);
+        var csvBtn = exportButton(table.titulo || "Top de ingresos", people, exportData, closed);
         if (csvBtn) card.appendChild(csvBtn);
         gridIng.appendChild(card);
       }

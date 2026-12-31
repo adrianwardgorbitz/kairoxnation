@@ -327,6 +327,7 @@ window.KAIROX_RANKING = {
   // Top de ingresos: SOLO posición y nombre, sin importes. Se actualiza cada semana.
   // No se publica mientras "personas" esté vacío.
   // { id: "ingresos", titulo: "Top de ingresos", personas: [ { nombre: "Nombre Apellido", posicion: 1 } ] }
+  // Opcionales: periodo y anio (puede ir un periodo por detras tras un cierre) y actualizado.
   ingresos: {
     id: "ingresos",
     titulo: "Top de ingresos",
