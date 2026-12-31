@@ -85,6 +85,7 @@
     @media(max-width:820px){
       .navin{flex-wrap:nowrap;gap:10px}
       .brand,.navright{flex:0 0 auto}
+      .brand .since{display:none}
       .counter{order:0;width:auto;flex:1 1 auto;min-width:0;justify-content:center;border-top:0;padding-top:0}
       .counter-row{grid-template-columns:auto auto;gap:3px 16px}
       .counter-number{font-size:clamp(.72rem,3.4vw,1rem);letter-spacing:-.03em}
@@ -109,7 +110,7 @@
 </head>
 <body>
   <header class="nav"><div class="wrap navin">
-    <a class="brand" href="#inicio" aria-label="KairoX Nation"><img id="brandLogo" alt="Logo KairoX"><span>KairoX<small>NATION</small><small class="since">Desde 2011</small></span></a>
+    <a class="brand" href="#inicio" aria-label="KairoX Nation"><img id="brandLogo" alt="Logo KairoX"><span class="since">Desde 2011</span></a>
     <div class="counter" id="counter" hidden aria-label="Acumulado de KairoX Nation">
       <div class="counter-row">
         <div class="counter-main">
@@ -354,8 +355,8 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) close(); });
 
     window.kxOpenRegister = open;
+    // El popup solo se abre cuando pulsan registrarse (window.kxOpenRegister) o llegan con #registro.
     if (location.hash === '#registro') open();
-    else if (!stored(DONE) && !seen()) setTimeout(open, 1400);
 
 
     function send(name, email, consent, country) {
@@ -475,122 +476,6 @@
 })();
 </script>
 
-  <script>
-  (function () {
-    var cfg = window.KAIROX_COUNTER, box = document.getElementById('counter');
-    if (!cfg || !box) return;
-    var stats = Array.isArray(cfg.stats) ? cfg.stats.filter(function (s) { return s && s.value; }) : [];
-    var headline = cfg.headline || null;
-    if (!stats.length && !headline) return;
-
-    var numberEl = document.getElementById('counterNumber');
-    var unitEl = document.getElementById('counterUnit');
-    var statsHost = document.getElementById('counterStats');
-    var noteEl = document.getElementById('counterNote');
-
-    // Etiquetas en dos lineas: la ultima palabra baja, como "Bebidas / Vendidas".
-    function setTwoLines(el, text) {
-      if (!el) return;
-      var words = String(text || '').trim().split(/\s+/).filter(Boolean);
-      el.textContent = '';
-      if (!words.length) return;
-      var last = words.pop();
-      if (words.length) {
-        el.appendChild(document.createTextNode(words.join(' ')));
-        el.appendChild(document.createElement('br'));
-      }
-      el.appendChild(document.createTextNode(last));
-    }
-
-    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
-    // Pinta una cifra con el ultimo digito en su recuadro y la anima contando desde 0.
-    function mountCounter(strongEl, target, duration) {
-      var lead = document.createElement('span');
-      lead.className = 'counter-lead';
-      var flip = document.createElement('span');
-      flip.className = 'counter-flip';
-      strongEl.textContent = '';
-      strongEl.appendChild(lead);
-      strongEl.appendChild(flip);
-
-      var lastDigit = null;
-      function paint(n) {
-        // El ultimo digito va en su propio recuadro, como un contador mecanico.
-        var txt = new Intl.NumberFormat('es-ES').format(Math.round(n));
-        var digit = txt.slice(-1);
-        lead.textContent = txt.slice(0, -1);
-        if (digit !== lastDigit) {
-          flip.textContent = digit;
-          flip.classList.remove('tick');
-          void flip.offsetWidth;
-          flip.classList.add('tick');
-          lastDigit = digit;
-        }
-      }
-
-      if (reduce || !duration) { paint(target); return; }
-
-      // Reserva el ancho final para que la etiqueta no baile mientras cuenta.
-      paint(target);
-      var finalWidth = strongEl.getBoundingClientRect().width;
-      if (finalWidth) strongEl.style.minWidth = finalWidth + 'px';
-
-      var started = null;
-      var step = function (now) {
-        if (started === null) started = now;
-        var p = Math.min((now - started) / duration, 1);
-        paint(target * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) window.requestAnimationFrame(step);
-      };
-      paint(0);
-      window.requestAnimationFrame(step);
-    }
-
-    // Se muestra antes de montar las cifras para poder medir su ancho final.
-    box.hidden = false;
-
-    if (headline && typeof headline.value === 'number') {
-      setTwoLines(unitEl, headline.label);
-      mountCounter(numberEl, headline.value, 1500);
-    } else {
-      numberEl.remove();
-      unitEl.remove();
-    }
-
-    var weeksCfg = cfg.semanas || null;
-    var weeksValue = function () {
-      if (!weeksCfg || !weeksCfg.desde) return null;
-      var start = Date.parse(weeksCfg.desde + 'T00:00:00+01:00');
-      if (isNaN(start)) return null;
-      var weeks = Math.floor((Date.now() - start) / 604800000);
-      if (weeks < 0) weeks = 0;
-      return String((weeksCfg.base || 0) + weeks);
-    };
-
-    stats.forEach(function (stat) {
-      var item = document.createElement("div");
-      item.className = "counter-stat";
-      var value = document.createElement("strong");
-      var shown = stat.auto === 'semanas' ? weeksValue() : null;
-      shown = shown || stat.value;
-      item.appendChild(value);
-      if (stat.label) {
-        var label = document.createElement("span");
-        setTwoLines(label, stat.label);
-        item.appendChild(label);
-      }
-      statsHost.appendChild(item);
-      var num = Number(shown);
-      if (shown !== null && shown !== '' && isFinite(num)) {
-        // Misma animacion de conteo y mismo recuadro en el ultimo digito que la cifra grande.
-        mountCounter(value, num, 1500);
-      } else {
-        value.textContent = shown;
-      }
-    });
-    if (noteEl) { if (cfg.note) { noteEl.textContent = cfg.note; } else { noteEl.remove(); } }
-  })();
-  </script>
+  <script src="counter.js"></script>
 </body>
 </html>
