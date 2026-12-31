@@ -77,6 +77,9 @@
     .menu a:hover{background:rgba(0,180,200,.15)}
     .menu a[aria-current="page"]{color:#8ee9f7}
       h1,h2,h3,h4,.brand span,.eyebrow{font-family:"Montserrat",Inter,ui-sans-serif,system-ui,sans-serif}
+    .card .steps{margin:0 0 18px;padding-left:22px;color:var(--muted)}
+    .card .steps li{margin:0 0 6px}
+    .card .note{margin:14px 0 0;font-size:.86rem;color:var(--muted)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,8 +113,14 @@
     <section class="grid" aria-label="Recursos y herramientas">
       <article class="card">
         <h2>Instinct</h2>
-        <p class="desc">Tu asistente personal: organiza tu día, tus mensajes y tus pendientes en un solo lugar.</p>
+        <p class="desc">Un asistente personal con el que hablas por mensajes. Le cuentas lo que tienes que hacer, te recuerda lo importante y te ayuda a organizar el día.</p>
+        <ol class="steps">
+          <li>Abre el enlace.</li>
+          <li>Entra con tu número de teléfono.</li>
+          <li>Escríbele lo primero que necesites.</li>
+        </ol>
         <a class="btn secondary" href="https://app.instinct.com/invite?t=kairox-web-adrian" target="_blank" rel="noopener">Abrir Instinct</a>
+        <p class="note">Está en beta y se entra por invitación: si al abrirlo no hay cupo, quedas en lista de espera.</p>
       </article>
     </section>
   </main>
