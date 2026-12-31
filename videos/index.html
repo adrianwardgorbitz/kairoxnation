@@ -92,9 +92,6 @@
       <span class="eyebrow">Repositorio de videos</span>
       <h1>Vuelve a verlo. <span class="accent">Vuelve a decidir.</span></h1>
       <p class="lead">Las sesiones de KairoX Nation en un solo lugar: Inteligencia Emocional, KairoX de los domingos, historia, liderazgo y negocio.</p>
-      <div class="actions">
-        <a class="btn" id="subscribeBtn" href="https://www.youtube.com/channel/UCOI9FL3pfipc1tiRUuODx2g?sub_confirmation=1" target="_blank" rel="noopener">Suscribirme al canal</a>
-      </div>
     </div>
 
     <section class="card tools" aria-label="Buscar videos">
@@ -123,7 +120,8 @@
       var videos = Array.isArray(data.videos) ? data.videos : [];
       var categorias = Array.isArray(data.categorias) ? data.categorias : [];
       if (data.canalUrl) {
-        document.getElementById("subscribeBtn").href = data.canalUrl + "?sub_confirmation=1";
+        var sb = document.getElementById("subscribeBtn");
+        if (sb && data.canalUrl) sb.href = data.canalUrl + "?sub_confirmation=1";
       }
 
       var activeCategory = "Todos";
