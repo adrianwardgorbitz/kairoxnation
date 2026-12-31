@@ -52,7 +52,7 @@ window.kxBackupToSheet = function (name, email) {
 window.KAIROX_COUNTER = {
   note: "Acumulado desde 2011",
   stats: [
-    { value: "Más de 45 millones", label: "de dólares en ventas" },
+    { value: "+45 millones", label: "de dólares en ventas" },
     { value: "+25 millones", label: "de bebidas" },
     { value: "+1.000", label: "eventos" },
     { value: "+20.000", label: "personas entrenadas" }
