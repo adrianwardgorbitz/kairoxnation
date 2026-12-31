@@ -49,6 +49,10 @@
     .video .meta{color:var(--muted);font-weight:800;font-size:.92rem}
     .video p{color:var(--muted);margin:0;flex:1}
     .empty{grid-column:1/-1;text-align:center;padding:38px 24px}
+    .latest{margin:0 0 34px}
+    .latest h2{margin:0 0 14px;font-size:clamp(1.15rem,3.6vw,1.45rem)}
+    .video-frame{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+    .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
     .empty h2{margin:0 0 10px;font-size:clamp(1.5rem,5vw,2.2rem)}
     .empty p{color:var(--muted);max-width:620px;margin:0 auto 22px}
     footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted)}
@@ -81,7 +85,7 @@
       <a href="../videos/" aria-current="page">Videos</a>
       <a href="../ranking/">Ranking del periodo</a>
       <a href="../hall-de-la-fama/">Hall de la Fama</a>
-      <a href="../top-2026/">Top 2026</a>
+      <!-- TOP 2026 oculto (sin datos): descomenta esta linea para mostrarlo --><!--<a href="../top-2026/">Top 2026</a>-->
       <a href="../privacidad.html">Privacidad</a>
     </nav>
   </div>
@@ -94,6 +98,13 @@
       <p class="lead">Las sesiones de KairoX Nation en un solo lugar: Inteligencia Emocional, KairoX de los domingos, historia, liderazgo y negocio.</p>
     </div>
 
+    <section class="latest" aria-label="Último video del canal">
+      <h2>Último video del canal</h2>
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/videoseries?list=UUOI9FL3pfipc1tiRUuODx2g" title="Último video de KairoX Nation" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </section>
+
     <section class="card tools" aria-label="Buscar videos">
       <label for="search">Buscar por título, ponente o tema</label>
       <input id="search" type="search" placeholder="Ejemplo: paradigmas, Jesús De Paz, liderazgo…" autocomplete="off">
@@ -104,7 +115,7 @@
     <section class="grid" id="grid" aria-label="Videos"></section>
   </main>
 
-  <footer><div class="wrap"><span>KairoX Nation · Videos</span><span><a href="../">Inteligencia Emocional</a> · <a href="../ranking/">Ranking</a> · <a href="../top-2026/">Top 2026</a> · <a href="../privacidad.html">Privacidad</a></span></div></footer>
+  <footer><div class="wrap"><span>KairoX Nation · Videos</span><span><a href="../">Inteligencia Emocional</a> · <a href="../ranking/">Ranking</a> · <a href="../privacidad.html">Privacidad</a></span></div></footer>
 
   <script src="../assets-data.js"></script>
   <script src="../videos-data.js"></script>
@@ -186,10 +197,7 @@
         if (!videos.length) {
           count.textContent = "";
           document.querySelector(".tools").hidden = true;
-          grid.appendChild(emptyState(
-            "Los videos llegan pronto.",
-            "Mientras tanto, puedes ver las sesiones en el canal de YouTube de KairoX Nation."
-          ));
+          grid.hidden = true;
           return;
         }
         if (!visible.length) {
