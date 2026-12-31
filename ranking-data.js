@@ -3,8 +3,7 @@
 // ============================================================
 // Dos tablas lado a lado: Ventas del periodo (izquierda) y
 // Afiliaciones del periodo (derecha). Top 20 cada una.
-// Alcance: KairoX es todos. Incluye a TODA la organización,
-// contando también la línea de Sergio/STL.
+// Alcance: KairoX es todos. Incluye a TODA la organización.
 // Se actualiza cada día con datos verificados de Offix.
 // Nunca publicar ganancias, comisiones ni Wallet.
 //
@@ -27,8 +26,8 @@
 // 4. Si una tabla aún no tiene dato verificado, deja su lista
 //    vacía: la página mostrará «Por publicar» automáticamente.
 //
-// Tabla Pro 1-2-3 del periodo vigente, toda la organización
-// contando a Sergio. Validar SIEMPRE en Offix Indicadores >
+// Tabla Pro 1-2-3 del periodo vigente, toda la organización.
+// Validar SIEMPRE en Offix Indicadores >
 // Pro > periodo vigente antes de publicar un nombre.
 // PRO EXCLUSIVO: si una persona es Pro 2 o Pro 3, NO va en
 // Pro 1. Cada persona aparece solo en su nivel Pro más alto.
@@ -50,7 +49,7 @@ window.KAIROX_RANKING = {
     {
       id: "ventas",
       titulo: "Ventas del periodo",
-      descripcion: "Top 20 de ventas TOTAL QV del periodo, de toda la organización contando a Sergio.",
+      descripcion: "Top 20 de ventas TOTAL QV del periodo, de toda la organización.",
       personas: [
         { nombre: "Hector Curilla Yangali", dato: "1.280 QV", posicionAnterior: null },
         { nombre: "Angie Dayanne Curilla Meza", dato: "1.221 QV", posicionAnterior: null },
@@ -77,7 +76,7 @@ window.KAIROX_RANKING = {
     {
       id: "afiliaciones",
       titulo: "Afiliaciones del periodo",
-      descripcion: "Top 20 de afiliaciones del periodo, de toda la organización contando a Sergio.",
+      descripcion: "Top 20 de afiliaciones del periodo, de toda la organización.",
       personas: [
         { nombre: "Cristian Manuel Ruiz Villalobos", dato: "3 · 326 puntos", posicionAnterior: null },
         { nombre: "Lourdes Soriano Uriarte", dato: "3 · 236 puntos", posicionAnterior: null },

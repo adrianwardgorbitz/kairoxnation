@@ -1,9 +1,7 @@
 // ============================================================
 // TOP DEL AÑO 2026 KAIROX NATION — ARCHIVO EDITABLE
 // ============================================================
-// Alcance: KairoX es todos. El Top 2026 incluye a TODA la
-// organización, contando también la línea de Sergio/STL.
-// No es un top solo fuera de Sergio.
+// Alcance: KairoX es todos. El Top 2026 incluye a TODA la organización.
 // Solo publicar nombres y cifras verificadas en Offix.
 // Si una categoría aún no tiene dato verificado, deja su lista
 // vacía: la página mostrará «Por publicar» automáticamente.

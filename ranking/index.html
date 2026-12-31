@@ -67,7 +67,7 @@
     .pro-total{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-weight:900;color:#8ee9f7;font-size:1.05rem}
     footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted)}
     footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-    @media(max-width:820px){.grid,#proGrid{grid-template-columns:1fr !important}.pro1-list{grid-template-columns:1fr}.pro-list{max-height:68vh}.pro-search{flex-basis:100%}.hero{padding-top:28px}.navlinks a{padding:8px 10px;font-size:.86rem}.brand span{display:none}li{align-items:flex-start}.dato{max-width:38%}}
+    @media(max-width:820px){.grid,#proGrid{grid-template-columns:1fr !important}.pro1-list{grid-template-columns:1fr}.pro-list{max-height:68vh}.pro-search{flex-basis:100%}.hero{padding-top:28px}.navlinks a{padding:8px 10px;font-size:.86rem}.brand span{display:none}li{gap:8px;padding:10px 11px}.card ol li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"rank person dato" "rank move dato";column-gap:9px;row-gap:1px;align-items:center}.card ol li .rank{grid-area:rank;width:28px;height:28px;flex-basis:28px;font-size:.8rem;align-self:center}.card ol li .person{grid-area:person}.card ol li .person b{font-size:.9rem;line-height:1.2;overflow-wrap:break-word;hyphens:none}.card ol li .person span{font-size:.82rem}.card ol li .move{grid-area:move;font-size:.72rem;white-space:nowrap}.card ol li .dato{grid-area:dato;font-size:.86rem;white-space:nowrap;text-align:right;align-self:center;overflow-wrap:normal;max-width:none}}
 
     .navin{position:relative}
     .navright{display:flex;align-items:center;gap:8px}
@@ -105,7 +105,7 @@
     <div class="hero">
       <span class="eyebrow">Ranking que se mueve cada día</span>
       <h1>Ranking del <span class="accent">periodo.</span></h1>
-      <p class="lead">Ventas a la izquierda y afiliaciones a la derecha, top 20 de toda la organización. KairoX es todos: incluye también la línea de Sergio. Se actualiza cada día.</p>
+      <p class="lead">Ventas a la izquierda y afiliaciones a la derecha, top 20 de la organización. Se actualiza cada día.</p>
       <p class="updated" id="updated"></p>
       <div class="actions">
         <a class="btn" href="../#registro">Próxima sesión en vivo</a>
@@ -117,7 +117,7 @@
     <div class="hero" style="padding-top:6px">
       <span class="eyebrow">Bono Cliente Preferente</span>
       <h1 style="font-size:clamp(2rem,7vw,3.6rem)">Pro <span class="accent">1 · 2 · 3</span></h1>
-      <p class="lead">Quienes califican Pro 1, Pro 2 y Pro 3 en el periodo vigente, de toda la organización contando a Sergio. Cada persona va solo en su nivel Pro más alto: si es Pro 2 o Pro 3, no va en Pro 1. Validado en Offix antes de publicar.</p>
+      <p class="lead">Quienes califican Pro 1, Pro 2 y Pro 3 en el periodo vigente, de toda la organización. Cada persona va solo en su nivel Pro más alto: si es Pro 2 o Pro 3, no va en Pro 1. Validado en Offix antes de publicar.</p>
     </div>
     <div class="pro-tools">
       <div class="pro-counts" id="proCounts" aria-label="Conteos Pro"></div>
