@@ -260,6 +260,7 @@
       });
       document.body.appendChild(form);
       form.submit();
+      if (window.kxBackupToSheet) window.kxBackupToSheet(name, email);
       status.textContent = 'Registro enviado. Te abrimos el Meet; revisa tu correo para confirmar si te lo pedimos.';
       setTimeout(() => form.remove(), 3000);
     });
@@ -291,6 +292,7 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) close(); });
 
     if (!stored(DONE) && !seen()) setTimeout(open, 1400);
+
 
     function send(name, email, consent) {
       const cfg = window.KAIROX_BREVO || {};
@@ -331,6 +333,7 @@
 
       if (consent) {
         send(name, email, true);
+        if (window.kxBackupToSheet) window.kxBackupToSheet(name, email);
         try { localStorage.setItem(DONE, '1'); } catch (e) {}
       }
       if (meet) window.open(meet, '_blank', 'noopener');

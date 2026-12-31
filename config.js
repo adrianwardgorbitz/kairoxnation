@@ -25,3 +25,22 @@ window.KAIROX_BREVO = {
     locale: "es"
   }
 };
+
+// Copia de seguridad de cada registro en la hoja privada de Adrian (Google Sheet).
+// Formulario «Respaldo registros · Inteligencia Emocional», hoja «Respuestas de formulario 1».
+window.KAIROX_BACKUP = {
+  action: "https://docs.google.com/forms/d/1bKZetk0u4yoGZWXeL3VEMqHtd3B64fyZtID_k-HKOss/formResponse",
+  fields: {
+    name: "entry.30936753",
+    email: "entry.31819086"
+  }
+};
+
+window.kxBackupToSheet = function (name, email) {
+  var cfg = window.KAIROX_BACKUP;
+  if (!cfg || !cfg.action || !name || !email) return;
+  var body = new URLSearchParams();
+  body.append((cfg.fields && cfg.fields.name) || 'entry.0', name);
+  body.append((cfg.fields && cfg.fields.email) || 'entry.1', email);
+  try { fetch(cfg.action, { method: 'POST', mode: 'no-cors', body: body }); } catch (e) {}
+};
