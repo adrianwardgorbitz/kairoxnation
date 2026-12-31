@@ -136,6 +136,7 @@
     </div>
     <section class="grid" id="proGrid" aria-label="Tabla Pro 1 2 3"></section>
     </div>
+    <section class="grid" id="ingresosGrid" aria-label="Top de ingresos" hidden></section>
   </main>
 
   <footer><div class="wrap"><span>KairoX Nation · Ranking del periodo</span><span><a href="../">Inteligencia Emocional</a> · <a href="../videos/">Videos</a> · <a href="../hall-de-la-fama/">Hall de la Fama</a> · <a href="../privacidad.html">Privacidad</a></span></div></footer>
@@ -222,9 +223,13 @@
         lines.push([csvCell("Actualizado"), csvCell(data.actualizado || "")].join(","));
         lines.push("");
         lines.push([csvCell("Tabla"), csvCell(tableTitle)].join(","));
-        lines.push([csvCell("Posicion"), csvCell("Nombre"), csvCell("Dato")].join(","));
+        var hasDato = rows.some(function (person) { return !!person.dato; });
+        var head = hasDato ? [csvCell("Posicion"), csvCell("Nombre"), csvCell("Dato")] : [csvCell("Posicion"), csvCell("Nombre")];
+        lines.push(head.join(","));
         rows.forEach(function (person, index) {
-          lines.push([csvCell(index + 1), csvCell(person.nombre || ""), csvCell(person.dato || "")].join(","));
+          var row = [csvCell(index + 1), csvCell(person.nombre || "")];
+          if (hasDato) row.push(csvCell(person.dato || ""));
+          lines.push(row.join(","));
         });
         var csv = "\uFEFF" + lines.join("\r\n") + "\r\n";
         var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
@@ -356,6 +361,38 @@
         });
 
         filterPro();
+        renderIngresos(data, closed);
+      }
+
+      function renderIngresos(data, closed) {
+        var gridIng = document.getElementById("ingresosGrid");
+        if (!gridIng) return;
+        var table = data.ingresos || {};
+        var people = Array.isArray(table.personas) ? table.personas.slice(0, 20) : [];
+        gridIng.innerHTML = "";
+        if (!people.length) {
+          gridIng.hidden = true;
+          return;
+        }
+        gridIng.hidden = false;
+        var card = el("article", "card");
+        var periodTag = periodLabel(data);
+        card.appendChild(el("div", "cat", (periodTag ? periodTag + " \u00B7 " : "") + "Top 20"));
+        card.appendChild(el("h2", "", table.titulo || "Top de ingresos"));
+        if (table.descripcion) card.appendChild(el("p", "desc", table.descripcion));
+        var list = document.createElement("ol");
+        people.forEach(function (person, index) {
+          var item = document.createElement("li");
+          item.appendChild(el("span", "rank", String(index + 1)));
+          var who = el("div", "person");
+          who.appendChild(el("b", "", person.nombre || ""));
+          item.appendChild(who);
+          list.appendChild(item);
+        });
+        card.appendChild(list);
+        var csvBtn = exportButton(table.titulo || "Top de ingresos", people, data, closed);
+        if (csvBtn) card.appendChild(csvBtn);
+        gridIng.appendChild(card);
       }
 
       document.getElementById("proSearch").addEventListener("input", filterPro);

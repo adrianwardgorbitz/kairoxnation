@@ -312,5 +312,14 @@ window.KAIROX_RANKING = {
       vacioTitulo: "Aún sin Pro 3",
       vacioTexto: ""
     }
-  ]
+  ],
+
+  // Top de ingresos: SOLO posición y nombre, sin montos. Se actualiza cada semana.
+  // El bloque no se publica mientras "personas" esté vacío.
+  // { titulo: "Top de ingresos", descripcion: "", personas: [ { nombre: "Nombre Apellido" } ] }
+  ingresos: {
+    titulo: "Top de ingresos",
+    descripcion: "",
+    personas: []
+  }
 };
