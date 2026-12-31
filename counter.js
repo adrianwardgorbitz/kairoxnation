@@ -73,7 +73,7 @@
       }
     }
 
-    if (reduce || !duration) { paint(target); return; }
+    if (reduce || !duration) { paint(target); return paint; }
 
     paint(target);
     var finalWidth = strongEl.getBoundingClientRect().width;
@@ -88,13 +88,75 @@
     };
     paint(0);
     window.requestAnimationFrame(step);
+    return paint;
+  }
+
+  // Integrate a fixed, shared pace across Madrid-local days so every visitor sees
+  // the same total. Six days run slightly below the weekly mean; Tuesday is 1.5x
+  // the other days, while the full seven-day sum remains the observed sales pace.
+  function pacedHeadlineValue(pace, baseValue, nowMs) {
+    if (!pace) return baseValue;
+    var startMs = Date.parse(pace.startAt || '');
+    var weeklySticks = Number(pace.weeklySticks);
+    var tuesdayMultiplier = Number(pace.tuesdayMultiplier) || 1.5;
+    if (!isFinite(startMs) || !isFinite(weeklySticks) || weeklySticks < 0 || nowMs <= startMs) return baseValue;
+
+    var timeZone = pace.timeZone || 'Europe/Madrid';
+    var formatter;
+    try {
+      formatter = new Intl.DateTimeFormat('en-US', {
+        timeZone: timeZone, weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit'
+      });
+    } catch (e) {
+      formatter = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'UTC', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit'
+      });
+    }
+
+    function dayInfo(ms) {
+      var parts = formatter.formatToParts(new Date(ms));
+      var values = {};
+      parts.forEach(function (part) { values[part.type] = part.value; });
+      return { key: values.year + '-' + values.month + '-' + values.day, weekday: values.weekday };
+    }
+
+    function nextDayBoundary(ms, key) {
+      var lo = ms, hi = ms + 3600000;
+      while (hi < ms + 36 * 3600000 && dayInfo(hi).key === key) hi += 3600000;
+      while (hi - lo > 1000) {
+        var mid = lo + Math.floor((hi - lo) / 2);
+        if (dayInfo(mid).key === key) lo = mid; else hi = mid;
+      }
+      return hi;
+    }
+
+    var regularMultiplier = 7 / (6 + tuesdayMultiplier);
+    var averagePerMs = weeklySticks / (7 * 24 * 60 * 60 * 1000);
+    var cursor = startMs, gained = 0;
+    while (cursor < nowMs) {
+      var info = dayInfo(cursor);
+      var boundary = nextDayBoundary(cursor, info.key);
+      if (!isFinite(boundary) || boundary <= cursor) boundary = cursor + 60000;
+      var stop = Math.min(nowMs, boundary);
+      var dayMultiplier = info.weekday === 'Tue' ? tuesdayMultiplier * regularMultiplier : regularMultiplier;
+      gained += (stop - cursor) * averagePerMs * dayMultiplier;
+      cursor = stop;
+    }
+    return Math.floor(baseValue + gained);
   }
 
   box.hidden = false;
 
   if (headline && typeof headline.value === 'number') {
     setTwoLines(unitEl, headline.label);
-    mountCounter(numberEl, headline.value, 1500);
+    var headlinePainter = mountCounter(numberEl, pacedHeadlineValue(headline.pace, headline.value, Date.now()), headline.pace ? 0 : 1500);
+    if (headline.pace && headlinePainter) {
+      var updatePacedHeadline = function () {
+        headlinePainter(pacedHeadlineValue(headline.pace, headline.value, Date.now()));
+      };
+      window.setInterval(updatePacedHeadline, 60000);
+      document.addEventListener('visibilitychange', updatePacedHeadline);
+    }
   } else {
     if (numberEl) numberEl.remove();
     if (unitEl) unitEl.remove();
