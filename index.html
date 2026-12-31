@@ -78,14 +78,14 @@
     @keyframes flipTick{0%{transform:translateY(-38%);opacity:.25}100%{transform:translateY(0);opacity:1}}
     .counter-unit{font-size:.58rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#8ee9f7}
     .counter-stats{display:flex;align-items:center;gap:0}
-    .counter-stat{text-align:left}
+    .counter-stat{display:flex;align-items:baseline;gap:6px;text-align:left}
     .counter-stat strong{display:block;font-size:clamp(.85rem,1.4vw,1.05rem);font-weight:900;color:#fff;line-height:1}
-    .counter-stat span{display:block;margin-top:1px;max-width:110px;font-size:.5rem;font-weight:800;line-height:1.15;letter-spacing:.07em;text-transform:uppercase;color:#8ee9f7}
+    .counter-stat span{display:block;margin:0;max-width:none;white-space:nowrap;font-size:.5rem;font-weight:800;line-height:1.15;letter-spacing:.07em;text-transform:uppercase;color:#8ee9f7}
     .brand .since{display:block;margin-top:4px;padding-top:3px;border-top:1px solid rgba(142,233,247,.45);font-size:.5rem;font-weight:900;letter-spacing:.24em;text-transform:uppercase;text-align:center;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#8ee9f7;-webkit-text-fill-color:currentColor}
     @media(max-width:820px){
       .navin{flex-wrap:wrap;row-gap:6px}
       .counter{order:3;width:100%;justify-content:center;border-top:1px solid var(--line);padding-top:6px}
-      .counter-row{gap:14px}
+      .counter-row{flex-wrap:wrap;justify-content:center;gap:2px 14px}
     }
       h1,h2,h3,h4,.brand span,.eyebrow{font-family:"Montserrat",Inter,ui-sans-serif,system-ui,sans-serif}
     .btn.disabled{opacity:.55;cursor:not-allowed}
