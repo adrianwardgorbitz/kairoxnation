@@ -39,7 +39,7 @@
 
     .pop{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(3,14,24,.84);backdrop-filter:blur(6px)}
     .pop[hidden]{display:none}
-    .pop-card{position:relative;width:min(360px,100%);background:linear-gradient(160deg,#0a2d49,#051b2d);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+    .pop-card{position:relative;width:min(360px,100%);max-height:calc(100vh - 36px);overflow:auto;background:linear-gradient(160deg,#0a2d49,#051b2d);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
     .pop-x{position:absolute;top:8px;right:10px;background:none;border:0;color:#8fb3c7;font-size:1.7rem;line-height:1;cursor:pointer;padding:4px 8px}
     .pop-kicker{display:block;font-size:.7rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#8ee9f7}
     .pop-card h2{font-size:1.5rem;line-height:1.05;letter-spacing:-.03em;margin:6px 0}
@@ -51,6 +51,7 @@
     .pop-status.ok,.status.ok{display:block;margin-top:12px;padding:12px 14px;border-radius:14px;background:#8ee9f7;color:#04222b;font-size:1rem;font-weight:900;line-height:1.25}
     .pop-status.ok small,.status.ok small{display:block;margin-top:4px;font-size:.76rem;font-weight:800;color:#04222b;opacity:.8}
     button[disabled]{opacity:.65;cursor:not-allowed}
+    .pop-privacy{font-size:.74rem;line-height:1.45;color:#91b4c8;margin:12px 0 0}.pop-privacy a{color:#8ee9f7}
     .pop-skip{display:block;width:100%;margin-top:8px;background:none;border:0;color:#8fb3c7;font-size:.84rem;font-weight:700;cursor:pointer;padding:6px;text-decoration:underline}
 
     .navin{position:relative}
@@ -146,7 +147,7 @@
             <div class="unit"><b id="seconds">0</b><span>Segundos</span></div>
           </div>
           <div class="actions session-actions">
-            <a class="btn" href="#registro">Regístrate</a>
+            <a class="btn" data-access-link href="#registro">Regístrate</a>
             <a class="btn secondary" id="youtubeBtnHero" href="https://www.youtube.com/channel/UCOI9FL3pfipc1tiRUuODx2g" target="_blank" rel="noopener">Canal de YouTube</a>
             <a class="btn secondary" id="calendarBtn" href="#" target="_blank" rel="noopener">Añadir al calendario</a>
             <a class="btn calendar-wide disabled" id="accessHeroBtn" href="#registro" aria-disabled="true" title="La sala se abre 10 minutos antes">Acceder · La sala se abre 10 minutos antes</a>
@@ -166,25 +167,6 @@
       </div>
     </section>
 
-    <section id="registro" class="formwrap">
-      <div>
-        <span class="eyebrow">Registro gratuito</span>
-        <h2>Entra a la próxima sesión.</h2>
-        <p class="muted">Déjanos tu nombre, correo y país para enviarte el acceso y avisarte de las siguientes sesiones.</p>
-      </div>
-      <form class="card" id="registerForm" novalidate>
-        <label for="name">Nombre</label>
-        <input id="name" name="name" type="text" autocomplete="name" placeholder="Tu nombre">
-        <label for="email">Correo electrónico</label>
-        <input id="email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com">
-        <label for="country">País</label>
-        <input id="country" name="country" type="text" autocomplete="country-name" placeholder="Perú, México, España…">
-        <label class="consent"><input id="consent" type="checkbox"> <span>Acepto recibir información de Inteligencia Emocional y KairoX Nation por correo. Puedo darme de baja cuando quiera.</span></label>
-        <button class="btn" id="accessBtn" type="submit" style="width:100%">Registrarme</button>
-        <p class="status" id="status" role="status" aria-live="polite"></p>
-        <p class="privacy">Responsable: Adrian Ward. Usaremos tus datos solo para gestionar tu registro y enviarte información de estos eventos. Consulta la <a href="privacidad.html">política de privacidad</a>.</p>
-      </form>
-    </section>
 
     <section class="loop">
       <span class="eyebrow">No es motivación de un día</span>
@@ -214,9 +196,11 @@
       <form id="popForm" novalidate>
         <input id="popName" type="text" autocomplete="name" placeholder="Tu nombre" aria-label="Nombre">
         <input id="popEmail" type="email" autocomplete="email" placeholder="tu@correo.com" aria-label="Correo electrónico">
-        <label class="pop-consent"><input id="popConsent" type="checkbox"> <span>Acepto recibir los correos de Inteligencia Emocional. Baja cuando quieras. <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a>.</span></label>
+        <input id="popCountry" type="text" autocomplete="country-name" placeholder="País (Perú, México, España…)" aria-label="País">
+        <label class="pop-consent"><input id="popConsent" type="checkbox"> <span>Acepto recibir información de Inteligencia Emocional y KairoX Nation por correo. Puedo darme de baja cuando quiera.</span></label>
         <button class="btn" id="popBtn" type="submit" style="width:100%">Registrarme</button>
         <p class="pop-status" id="popStatus" role="status" aria-live="polite"></p>
+        <p class="pop-privacy">Responsable: Adrian Ward. Usaremos tus datos solo para gestionar tu registro y enviarte información de estos eventos. Consulta la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</p>
       </form>
       <button class="pop-skip" id="popSkip" type="button">Ahora no, gracias</button>
     </div>
@@ -273,8 +257,8 @@
     const calendarHref = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
       + '&text=' + encodeURIComponent('Inteligencia Emocional KairoX Nation — ' + speaker)
       + '&dates=' + stamp(startsAt) + '/' + stamp(end)
-      + '&details=' + encodeURIComponent(title + '\nLa sala se abre 10 minutos antes en https://kairoxnation.com/#registro')
-      + '&location=' + encodeURIComponent('https://kairoxnation.com/#registro');
+      + '&details=' + encodeURIComponent(title + '\nLa sala se abre 10 minutos antes en https://kairoxnation.com/')
+      + '&location=' + encodeURIComponent('https://kairoxnation.com/');
     $('calendarBtn').href = calendarHref;
 
 
@@ -289,7 +273,6 @@
       const open = accessOpen();
       document.querySelectorAll('[data-access-link]').forEach(a => { a.textContent = open ? 'Acceder ahora' : 'Registrarme'; });
       $('calendarBtn').href = calendarHref;
-      if (!$('accessBtn').disabled) $('accessBtn').textContent = open ? 'Acceder' : 'Registrarme';
       const accessHero = $('accessHeroBtn');
       accessHero.textContent = open ? 'Acceder ahora' : 'Acceder · La sala se abre 10 minutos antes';
       accessHero.classList.toggle('disabled', !open);
@@ -307,8 +290,7 @@
       $('accessStatus').textContent = accessOpen()
         ? 'La sala ya está abierta. Deja tu nombre y correo para entrar.'
         : accessOpenText();
-      document.getElementById('registro').scrollIntoView({behavior:'smooth'});
-      setTimeout(() => { try { $('name').focus({preventScroll:true}); } catch (e) {} }, 600);
+      if (window.kxOpenRegister) window.kxOpenRegister();
     }
     $('accessHeroBtn').addEventListener('click', goToRegister);
     document.querySelectorAll('[data-access-link]').forEach(a => a.addEventListener('click', goToRegister));
@@ -333,99 +315,8 @@
       el.appendChild(document.createTextNode('\u00A1Listo! Ya est\u00E1s registrado.'));
       if (detail) { var small = document.createElement('small'); small.textContent = detail; el.appendChild(small); }
     }
-    function showRegistered(el, cls, detail) {
-      if (!el) return;
-      el.className = cls + ' ok';
-      el.textContent = '';
-      el.appendChild(document.createTextNode('\u00A1Listo! Ya est\u00E1s registrado.'));
-      if (detail) { var small = document.createElement('small'); small.textContent = detail; el.appendChild(small); }
-    }
     let sending = false;
 
-    $('registerForm').addEventListener('submit', event => {
-      event.preventDefault();
-      if (sending) return;
-      const name = $('name').value.trim();
-      const email = $('email').value.trim();
-      const country = $('country').value.trim();
-      const consent = $('consent').checked;
-      const status = $('status');
-      const open = accessOpen();
-      const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      const saved = !!(name && validEmail && consent && brevo.action);
-
-      if (saved && lastRegistered() === email.toLowerCase()) {
-        showRegistered(status, 'status', open ? 'Te estamos llevando a la sala…' : accessOpenText());
-        if (open && cfg.meetUrl) { $('accessBtn').disabled = true; setTimeout(() => { window.location.href = cfg.meetUrl; }, 700); }
-        return;
-      }
-
-      if (saved) {
-        sending = true;
-        $('accessBtn').disabled = true;
-        $('accessBtn').textContent = 'Enviando…';
-        $('registerForm').setAttribute('aria-busy', 'true');
-        markRegistered(email);
-        const form = document.createElement('form');
-        form.method = brevo.method || 'POST';
-        form.action = brevo.action;
-        form.target = 'brevo-frame';
-        form.style.display = 'none';
-        const values = {
-          [brevo.fields?.name || 'NOMBRE']: name,
-          [brevo.fields?.email || 'EMAIL']: email,
-          [brevo.fields?.country || 'PAIS']: country,
-          [brevo.fields?.consent || 'CONSENTIMIENTO']: '1',
-          ...(brevo.hidden || {})
-        };
-        Object.entries(values).forEach(([key, value]) => {
-          const input = document.createElement('input');
-          input.type = 'hidden'; input.name = key; input.value = value;
-          form.appendChild(input);
-        });
-        document.body.appendChild(form);
-        form.submit();
-        if (window.kxBackupToSheet) window.kxBackupToSheet(name, email);
-        setTimeout(() => form.remove(), 3000);
-      }
-
-      if (!open) {
-        if (saved) {
-          showRegistered(status, 'status', 'No hace falta que lo env\u00EDes otra vez. ' + accessOpenText());
-          $('accessBtn').textContent = '\u2713 Registrado';
-          $('registerForm').removeAttribute('aria-busy');
-        } else if (!name) {
-          status.textContent = 'Completa tu nombre y correo para registrarte. ' + accessOpenText();
-          $('name').focus();
-        } else if (!validEmail) {
-          status.textContent = 'Ese correo no parece válido, así que no quedaste en la lista. ' + accessOpenText();
-        } else if (!consent) {
-          status.textContent = 'Marca la casilla para guardar tu registro. ' + accessOpenText();
-        } else {
-          status.textContent = 'El registro por correo se está activando. ' + accessOpenText();
-        }
-        return;
-      }
-
-      // Dentro de la ventana (desde 10 min antes): solo tras guardar el
-      // registro se redirige automáticamente al Meet. La breve espera deja
-      // salir el envío a Brevo y el respaldo antes de cambiar de página.
-      if (saved) {
-        status.textContent = 'Registro guardado. Te estamos llevando a la sala…';
-        $('accessBtn').disabled = true;
-        setTimeout(() => { if (cfg.meetUrl) window.location.href = cfg.meetUrl; }, 900);
-      } else if (!name) {
-        status.textContent = 'La sala ya está abierta. Deja tu nombre y correo para entrar.';
-        $('name').focus();
-      } else if (!validEmail) {
-        status.textContent = 'La sala ya está abierta. Deja un correo válido y marca la casilla para registrarte y entrar.';
-        $('email').focus();
-      } else if (!consent) {
-        status.textContent = 'La sala ya está abierta. Marca la casilla para guardar tu registro y entrar.';
-      } else {
-        status.textContent = 'La sala ya está abierta, pero el registro por correo se está activando.';
-      }
-    });
   </script>
 
   <script>
@@ -453,10 +344,12 @@
     pop.addEventListener('click', e => { if (e.target === pop) close(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) close(); });
 
-    if (!stored(DONE) && !seen()) setTimeout(open, 1400);
+    window.kxOpenRegister = open;
+    if (location.hash === '#registro') open();
+    else if (!stored(DONE) && !seen()) setTimeout(open, 1400);
 
 
-    function send(name, email, consent) {
+    function send(name, email, consent, country) {
       const cfg = window.KAIROX_BREVO || {};
       if (!cfg.action) return false;
       const form = document.createElement('form');
@@ -467,7 +360,7 @@
       const values = {
         [cfg.fields?.name || 'NOMBRE']: name,
         [cfg.fields?.email || 'EMAIL']: email,
-        [cfg.fields?.country || 'PAIS']: '',
+        [cfg.fields?.country || 'PAIS']: country || '',
         [cfg.fields?.consent || 'OPT_IN']: consent ? '1' : '0',
         ...(cfg.hidden || {})
       };
@@ -500,6 +393,7 @@
       if (popSending) return;
       const name = $id('popName').value.trim();
       const email = $id('popEmail').value.trim();
+      const country = $id('popCountry').value.trim();
       const consent = $id('popConsent').checked;
       const status = $id('popStatus');
       const meet = (window.KAIROX_SESSION || {}).meetUrl;
@@ -524,7 +418,7 @@
         $id('popBtn').textContent = 'Enviando…';
         $id('popForm').setAttribute('aria-busy', 'true');
         markRegistered(email);
-        saved = send(name, email, true);
+        saved = send(name, email, true, country);
         if (saved) {
           if (window.kxBackupToSheet) window.kxBackupToSheet(name, email);
           try { localStorage.setItem(DONE, '1'); } catch (e) {}
