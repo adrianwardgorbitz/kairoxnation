@@ -127,8 +127,8 @@
           <div class="actions session-actions">
             <a class="btn" href="#registro">Regístrate</a>
             <a class="btn secondary" id="youtubeBtnHero" href="https://www.youtube.com/channel/UCOI9FL3pfipc1tiRUuODx2g" target="_blank" rel="noopener">Canal de YouTube</a>
-            <a class="btn secondary disabled" id="accessHeroBtn" href="#registro" aria-disabled="true" title="La sala abre 1 hora antes del evento">Acceder</a>
-            <a class="btn secondary calendar-wide" id="calendarBtn" href="#" target="_blank" rel="noopener">Añadir al calendario</a>
+            <a class="btn secondary" id="calendarBtn" href="#" target="_blank" rel="noopener">Añadir al calendario</a>
+            <a class="btn calendar-wide disabled" id="accessHeroBtn" href="#registro" aria-disabled="true" title="La sala se abre 10 minutos antes">Acceder · La sala se abre 10 minutos antes</a>
           </div>
           <p class="status" id="accessStatus" role="status" aria-live="polite"></p>
           <div class="times" id="times"></div>
@@ -177,7 +177,7 @@
 
     <section class="faq" aria-label="Preguntas frecuentes">
       <details><summary>¿La sesión es gratuita?</summary><p>Sí. El registro es gratuito y la sesión se realiza por Google Meet.</p></details>
-      <details><summary>¿Cuándo abre la sala?</summary><p>La sala de Meet y la emisión se habilitan 1 hora antes de la sesión. Antes de eso puedes registrarte aquí; vuelve a esta página cuando abra y pulsa Acceder.</p></details>
+      <details><summary>¿Cuándo abre la sala?</summary><p>La sala de Meet y la emisión se habilitan 10 minutos antes de la sesión. Antes de eso puedes registrarte aquí; vuelve a esta página cuando abra y pulsa Acceder.</p></details>
       <details><summary>¿Recibiré avisos de las siguientes sesiones?</summary><p>Sí, si dejas tu correo y aceptas recibir información. Puedes darte de baja en cualquier correo.</p></details>
     </section>
   </main>
@@ -189,7 +189,7 @@
       <button class="pop-x" id="popX" type="button" aria-label="Cerrar">×</button>
       <span class="pop-kicker">Miércoles de</span>
       <h2 id="popTitle">Inteligencia Emocional</h2>
-      <p class="pop-sub" id="popSub">Deja tu nombre y correo para registrarte. La sala abre 1 hora antes de la sesión.</p>
+      <p class="pop-sub" id="popSub">Deja tu nombre y correo para registrarte. La sala se abre 10 minutos antes de la sesión.</p>
       <form id="popForm" novalidate>
         <input id="popName" type="text" autocomplete="name" placeholder="Tu nombre" aria-label="Nombre">
         <input id="popEmail" type="email" autocomplete="email" placeholder="tu@correo.com" aria-label="Correo electrónico">
@@ -252,14 +252,14 @@
     const calendarHref = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
       + '&text=' + encodeURIComponent('Inteligencia Emocional KairoX Nation — ' + speaker)
       + '&dates=' + stamp(startsAt) + '/' + stamp(end)
-      + '&details=' + encodeURIComponent(title + '\nLa sala abre 1 hora antes en https://kairoxnation.com/#registro')
+      + '&details=' + encodeURIComponent(title + '\nLa sala se abre 10 minutos antes en https://kairoxnation.com/#registro')
       + '&location=' + encodeURIComponent('https://kairoxnation.com/#registro');
     $('calendarBtn').href = calendarHref;
 
 
-    const accessOpensAt = new Date(startsAt.getTime() - 60 * 60000);
+    const accessOpensAt = new Date(startsAt.getTime() - 10 * 60000);
     const accessOpen = () => Date.now() >= accessOpensAt.getTime();
-    const accessOpenText = () => 'La sala abre 1 hora antes del evento: ' +
+    const accessOpenText = () => 'La sala se abre 10 minutos antes del evento: ' +
       new Intl.DateTimeFormat('es', {timeZone:'Europe/Madrid', weekday:'long', day:'numeric', month:'long', hour:'numeric', minute:'2-digit'}).format(accessOpensAt) +
       ' (España). Vuelve aquí y pulsa Acceder.';
     window.kxAccessOpen = accessOpen;
@@ -270,7 +270,7 @@
       $('calendarBtn').href = calendarHref;
       $('accessBtn').textContent = open ? 'Acceder' : 'Registrarme';
       const accessHero = $('accessHeroBtn');
-      accessHero.textContent = 'Acceder';
+      accessHero.textContent = open ? 'Acceder ahora' : 'Acceder · La sala se abre 10 minutos antes';
       accessHero.classList.toggle('disabled', !open);
       accessHero.setAttribute('aria-disabled', open ? 'false' : 'true');
       if (open && cfg.meetUrl) { accessHero.href = cfg.meetUrl; accessHero.target = '_blank'; accessHero.rel = 'noopener'; }
@@ -412,7 +412,7 @@
       $id('popBtn').textContent = open ? 'Acceder' : 'Registrarme';
       $id('popSub').textContent = open
         ? 'Deja tu nombre y correo y entras a la sesión.'
-        : 'Deja tu nombre y correo para registrarte. La sala abre 1 hora antes de la sesión.';
+        : 'Deja tu nombre y correo para registrarte. La sala se abre 10 minutos antes de la sesión.';
     }
     refreshPop(); setInterval(refreshPop, 1000);
 
@@ -424,7 +424,7 @@
       const status = $id('popStatus');
       const meet = (window.KAIROX_SESSION || {}).meetUrl;
       const open = !!(window.kxAccessOpen && window.kxAccessOpen());
-      const openText = window.kxAccessOpenText ? window.kxAccessOpenText() : 'La sala abre 1 hora antes del evento.';
+      const openText = window.kxAccessOpenText ? window.kxAccessOpenText() : 'La sala se abre 10 minutos antes del evento.';
 
       if (!name) { status.textContent = 'Pon tu nombre, por favor.'; $id('popName').focus(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = 'Ese correo no parece válido.'; $id('popEmail').focus(); return; }
