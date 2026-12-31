@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ranking semanal | KairoX Nation</title>
-  <meta name="description" content="Ranking semanal de KairoX Nation: top 20 de ventas y afiliaciones de toda la organización, actualizado cada día.">
+  <title>Ranking del periodo | KairoX Nation</title>
+  <meta name="description" content="Ranking del periodo de KairoX Nation: top 20 de ventas y afiliaciones de toda la organización, actualizado cada día.">
   <link rel="canonical" href="https://kairoxnation.com/ranking/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Ranking semanal | KairoX Nation">
-  <meta property="og:description" content="Ventas y afiliaciones de la semana, lado a lado, contando a toda la organización.">
+  <meta property="og:title" content="Ranking del periodo | KairoX Nation">
+  <meta property="og:description" content="Ventas y afiliaciones del periodo, lado a lado, contando a toda la organización.">
   <meta property="og:url" content="https://kairoxnation.com/ranking/">
   <meta name="theme-color" content="#04121f">
   <link rel="icon" id="favicon" href="">
@@ -66,7 +66,7 @@
   <main class="wrap">
     <div class="hero">
       <span class="eyebrow">Ranking que se mueve cada día</span>
-      <h1>Ranking de la <span class="accent">semana.</span></h1>
+      <h1>Ranking del <span class="accent">periodo.</span></h1>
       <p class="lead">Ventas a la izquierda y afiliaciones a la derecha, top 20 de toda la organización. KairoX es todos: incluye también la línea de Sergio. Se actualiza cada día.</p>
       <p class="updated" id="updated"></p>
       <div class="actions">
@@ -74,16 +74,16 @@
         <a class="btn secondary" href="../top-2026/">Top del año 2026</a>
       </div>
     </div>
-    <section class="grid" id="grid" aria-label="Tablas del ranking semanal"></section>
+    <section class="grid" id="grid" aria-label="Tablas del ranking del periodo"></section>
     <div class="hero" style="padding-top:6px">
       <span class="eyebrow">Bono Cliente Preferente</span>
       <h1 style="font-size:clamp(2rem,7vw,3.6rem)">Pro <span class="accent">1 · 2 · 3</span></h1>
-      <p class="lead">Quienes califican Pro 1, Pro 2 y Pro 3 en el periodo vigente, de toda la organización contando a Sergio. Validado en Offix antes de publicar.</p>
+      <p class="lead">Quienes califican Pro 1, Pro 2 y Pro 3 en el periodo vigente, de toda la organización contando a Sergio. Cada persona va solo en su nivel Pro más alto: si es Pro 2 o Pro 3, no va en Pro 1. Validado en Offix antes de publicar.</p>
     </div>
     <section class="grid" id="proGrid" style="grid-template-columns:repeat(3,1fr)" aria-label="Tabla Pro 1 2 3"></section>
   </main>
 
-  <footer><div class="wrap"><span>KairoX Nation · Ranking semanal</span><span><a href="../">Inteligencia Emocional</a> · <a href="../videos/">Videos</a> · <a href="../top-2026/">Top 2026</a> · <a href="../privacidad.html">Privacidad</a></span></div></footer>
+  <footer><div class="wrap"><span>KairoX Nation · Ranking del periodo</span><span><a href="../">Inteligencia Emocional</a> · <a href="../videos/">Videos</a> · <a href="../top-2026/">Top 2026</a> · <a href="../privacidad.html">Privacidad</a></span></div></footer>
 
   <script src="../assets-data.js"></script>
   <script src="../ranking-data.js"></script>
@@ -120,7 +120,7 @@
 
       (Array.isArray(data.tablas) ? data.tablas : []).forEach(function (table) {
         var card = el("article", "card");
-        card.appendChild(el("div", "cat", "Top 20 semanal"));
+        card.appendChild(el("div", "cat", "Top 20 del periodo"));
         card.appendChild(el("h2", "", table.titulo || "Ranking"));
         if (table.descripcion) card.appendChild(el("p", "desc", table.descripcion));
 
@@ -156,8 +156,8 @@
         var people = Array.isArray(table.personas) ? table.personas : [];
         if (!people.length) {
           var pending = el("div", "pending");
-          pending.appendChild(el("b", "", "Por publicar"));
-          pending.appendChild(el("p", "", "Validando en Offix Indicadores > Pro antes de anunciar nombres."));
+          pending.appendChild(el("b", "", table.vacioTitulo || "Por publicar"));
+          pending.appendChild(el("p", "", table.vacioTexto || "Validando en Offix Indicadores > Pro antes de anunciar nombres."));
           card.appendChild(pending);
         } else {
           var list = document.createElement("ol");
