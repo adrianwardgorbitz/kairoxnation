@@ -128,6 +128,16 @@
   <footer><div class="wrap"><span>KairoX Nation · Recursos</span><span><a href="../">Inteligencia Emocional</a> · <a href="../videos/">Videos</a> · <a href="../ranking/">Ranking</a> · <a href="../hall-de-la-fama/">Hall de la Fama</a> · <a href="../privacidad.html">Privacidad</a></span></div></footer>
 
   <script src="../assets-data.js"></script>
+  <script>
+    (function () {
+      var assets = window.KAIROX_ASSETS || {};
+      if (!assets.logo) return;
+      var logo = document.getElementById("brandLogo");
+      if (logo) logo.src = assets.logo;
+      var icon = document.getElementById("favicon");
+      if (icon) icon.href = assets.logo;
+    })();
+  </script>
 
 <script>
 (function () {
