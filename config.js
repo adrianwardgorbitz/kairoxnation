@@ -50,7 +50,7 @@ window.kxBackupToSheet = function (name, email) {
 // Contador de ventas acumuladas de arriba de la landing.
 // Se muestra solo si value tiene contenido. No poner cifras aqui hasta que Adrian las apruebe.
 window.KAIROX_COUNTER = {
-  headline: { value: 25000423, label: "bebidas" },
+  headline: { value: 25000423, label: "bebidas vendidas" },
   note: "Desde 2011",
   // Las semanas de entrenamiento suben +1 cada lunes: 791 en la semana del 28 dic 2026 (792 el 4 ene 2027).
   semanas: { base: 791, desde: "2026-12-28" },
