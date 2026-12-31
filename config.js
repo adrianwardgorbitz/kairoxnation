@@ -51,14 +51,12 @@ window.kxBackupToSheet = function (name, email) {
 // Se muestra solo si value tiene contenido. No poner cifras aqui hasta que Adrian las apruebe.
 window.KAIROX_COUNTER = {
   headline: {
-    value: 25000423,
+    value: 25000474,
     label: "bebidas vendidas",
-    // Ritmo basado en QV-MLM de las semanas completas 49-51 de 2026.
-    // 78.457,67 puntos/semana × 28/20 = 109.840,73 bebidas/semana.
-    // El martes va a 1,5x; los otros seis dias se ajustan para conservar el total semanal.
+    // 145.250 bebidas por semana; martes corre a 1,5x y los otros días se ajustan para mantener el total.
     pace: {
-      startAt: "2026-12-31T22:50:00+01:00",
-      weeklySticks: 109840.73333333333,
+      startAt: "2026-12-31T22:55:06.703+01:00",
+      weeklySticks: 145250,
       timeZone: "Europe/Madrid",
       tuesdayMultiplier: 1.5
     }
