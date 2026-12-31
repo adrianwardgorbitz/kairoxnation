@@ -49,7 +49,7 @@ window.KAIROX_RANKING = {
     {
       id: "ventas",
       titulo: "Ventas del periodo",
-      descripcion: "Top 20 de ventas del periodo.",
+      descripcion: "Top 30 de ventas del periodo.",
       personas: [
         { nombre: "Hector Curilla Yangali", dato: "1.280 QV", posicionAnterior: null },
         { nombre: "Angie Dayanne Curilla Meza", dato: "1.221 QV", posicionAnterior: null },
@@ -70,7 +70,17 @@ window.KAIROX_RANKING = {
         { nombre: "Carmen Amelia Blas Herrera", dato: "815 QV", posicionAnterior: null },
         { nombre: "Jorge Yussepy Medrano Alarcon", dato: "793 QV", posicionAnterior: null },
         { nombre: "Elba Liz Alegre Cerna", dato: "788 QV", posicionAnterior: null },
-        { nombre: "Nilda Roxana Antonio Laura", dato: "763 QV", posicionAnterior: null }
+        { nombre: "Nilda Roxana Antonio Laura", dato: "763 QV", posicionAnterior: null },
+        { nombre: "Jesus Roberto Cordova Guevara", dato: "757 QV", posicionAnterior: null },
+        { nombre: "Alejandra Ulloa Peña", dato: "754 QV", posicionAnterior: null },
+        { nombre: "Abel Barzola Osorio", dato: "750 QV", posicionAnterior: null },
+        { nombre: "Luz Beatriz Caqui Inga", dato: "730 QV", posicionAnterior: null },
+        { nombre: "Juan Humberto Quispe Giovannetti Eirl", dato: "720 QV", posicionAnterior: null },
+        { nombre: "Socorro Margarita Llanos Roncal", dato: "720 QV", posicionAnterior: null },
+        { nombre: "Andrea Ortiz", dato: "715 QV", posicionAnterior: null },
+        { nombre: "Oscar Hugo Mori Celiz", dato: "705 QV", posicionAnterior: null },
+        { nombre: "William Cconohuilca Rocca", dato: "696 QV", posicionAnterior: null },
+        { nombre: "Claudia Andrade Amado", dato: "694 QV", posicionAnterior: null }
       ]
     },
     {
