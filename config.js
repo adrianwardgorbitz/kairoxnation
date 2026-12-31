@@ -5,8 +5,10 @@ window.KAIROX_SESSION = {
   // 15:00 España en invierno = 14:00 UTC = 9:00 Perú. Actualizar cada semana; si la fecha pasa, la página calcula sola el miércoles siguiente a las 14:00 UTC.
   startsAt: "2027-01-06T15:00:00+01:00",
   durationMinutes: 60,
-  meetUrl: "https://meet.google.com/ztt-kfdf-tpn",
-  flyer: "assets/flyer-jesus-de-paz.jpg",
+  // Solo sesión 6 ene 2027: código nuevo por emisión en directo. Demás miércoles: ztt-kfdf-tpn.
+  meetUrl: "https://meet.google.com/voz-svjn-kmo",
+  streamUrl: "https://stream.meet.google.com/stream/707bb752-ca8e-4281-addb-4f8f18319f81",
+  flyer: "", // incrustado en assets-data.js (KAIROX_ASSETS.flyer)
   youtubeUrl: "https://www.youtube.com/channel/UCOI9FL3pfipc1tiRUuODx2g"
 };
 

@@ -10,7 +10,7 @@
   <meta property="og:title" content="Miércoles de Inteligencia Emocional | KairoX Nation">
   <meta property="og:description" content="Tu vida nunca más va a ser la misma. Ya no puedes decir que no sabías.">
   <meta property="og:url" content="https://kairoxnation.com/">
-  <meta property="og:image" content="https://kairoxnation.com/assets/flyer-jesus-de-paz.jpg">
+  <!-- og:image omitido: flyer incrustado en assets-data.js, sin archivo en /assets -->
   <meta name="theme-color" content="#04121f">
   <link rel="icon" id="favicon" href="">
   <style>
@@ -126,6 +126,7 @@
           <div class="actions">
             <a class="btn" href="#registro">Acceder ahora</a>
             <a class="btn secondary" id="calendarBtn" href="#" target="_blank" rel="noopener">Añadir al calendario</a>
+            <a class="btn secondary" id="streamBtn" href="https://stream.meet.google.com/stream/707bb752-ca8e-4281-addb-4f8f18319f81" target="_blank" rel="noopener">Ver emisión en directo</a>
           </div>
           <div class="times" id="times"></div>
         </article>
@@ -236,6 +237,7 @@
     $('sessionTitle').textContent = '“' + title + '”';
     $('sessionDate').textContent = new Intl.DateTimeFormat('es', {timeZone:'Europe/Madrid', weekday:'long', day:'numeric', month:'long', year:'numeric'}).format(startsAt).replace(/,\s*/, ' ').replace(/^./, c => c.toUpperCase());
     if (cfg.youtubeUrl) $('youtubeBtn').href = cfg.youtubeUrl;
+    if (cfg.streamUrl) $('streamBtn').href = cfg.streamUrl; else $('streamBtn').style.display = 'none';
 
     const zones = [['México','America/Mexico_City'],['Perú','America/Lima'],['Miami','America/New_York'],['Colombia','America/Bogota'],['Argentina','America/Argentina/Buenos_Aires'],['España','Europe/Madrid']];
     $('times').innerHTML = zones.map(([label, tz]) => {
@@ -248,7 +250,7 @@
     $('calendarBtn').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
       + '&text=' + encodeURIComponent('Inteligencia Emocional KairoX Nation — ' + speaker)
       + '&dates=' + stamp(startsAt) + '/' + stamp(end)
-      + '&details=' + encodeURIComponent(title + '\nGoogle Meet: ' + (cfg.meetUrl || ''))
+      + '&details=' + encodeURIComponent(title + '\nGoogle Meet: ' + (cfg.meetUrl || '') + (cfg.streamUrl ? '\nEmisión en directo: ' + cfg.streamUrl : ''))
       + '&location=' + encodeURIComponent(cfg.meetUrl || 'Google Meet');
 
     function tick() {
