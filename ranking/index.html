@@ -33,6 +33,9 @@
     .lead{font-size:clamp(1.08rem,3.4vw,1.4rem);color:var(--muted);max-width:760px;margin:0 0 18px}
     .updated{color:#8ee9f7;font-weight:900;margin:0 0 26px}
     .export-btn{margin-top:18px;font-size:.92rem;padding:12px 18px}
+    .card ol li.row-extra{display:none}
+    .card ol li.row-extra.show{display:grid}
+    .more-btn{margin-top:14px;width:100%;padding:13px 18px;font-size:.92rem}
     .period-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 26px}
     .period-row .updated{margin:0}
     #periodSelect{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-weight:800;font-size:.9rem;font-family:inherit}
@@ -281,16 +284,18 @@
         updatedEl.textContent = periodLine(data, closed);
 
         (Array.isArray(data.tablas) ? data.tablas : []).forEach(function (table) {
-          var people = Array.isArray(table.personas) ? table.personas.slice(0, 20) : [];
+          var limit = table.id === "ventas" ? 30 : 20;
+          var people = Array.isArray(table.personas) ? table.personas.slice(0, limit) : [];
           if (!people.length) return;
           var card = el("article", "card");
           var periodTag = periodLabel(data);
-          card.appendChild(el("div", "cat", (periodTag ? periodTag + " \u00B7 " : "") + "Top 20"));
+          card.appendChild(el("div", "cat", (periodTag ? periodTag + " \u00B7 " : "") + "Top " + people.length));
           card.appendChild(el("h2", "", table.titulo || "Ranking"));
           if (table.descripcion) card.appendChild(el("p", "desc", table.descripcion));
           var list = document.createElement("ol");
           people.forEach(function (person, index) {
             var item = document.createElement("li");
+            if (index >= 20) item.className = "row-extra";
             item.appendChild(el("span", "rank", String(index + 1)));
             var who = el("div", "person");
             who.appendChild(el("b", "", person.nombre || ""));
@@ -301,6 +306,20 @@
             list.appendChild(item);
           });
           card.appendChild(list);
+          if (people.length > 20) {
+            var moreBtn = el("button", "btn secondary more-btn", "Ver m\u00E1s \u00B7 del 21 al " + people.length);
+            moreBtn.type = "button";
+            moreBtn.setAttribute("aria-expanded", "false");
+            moreBtn.addEventListener("click", function () {
+              var open = moreBtn.getAttribute("aria-expanded") !== "true";
+              moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+              list.querySelectorAll(".row-extra").forEach(function (item) {
+                item.classList.toggle("show", open);
+              });
+              moreBtn.textContent = open ? "Ver menos" : "Ver m\u00E1s \u00B7 del 21 al " + people.length;
+            });
+            card.appendChild(moreBtn);
+          }
           var csvBtn = exportButton(table.titulo || "Ranking", people, data, closed);
           if (csvBtn) card.appendChild(csvBtn);
           grid.appendChild(card);
@@ -383,7 +402,7 @@
         var list = document.createElement("ol");
         people.forEach(function (person, index) {
           var item = document.createElement("li");
-          item.appendChild(el("span", "rank", String(index + 1)));
+          item.appendChild(el("span", "rank", String(person.posicion || index + 1)));
           var who = el("div", "person");
           who.appendChild(el("b", "", person.nombre || ""));
           item.appendChild(who);
