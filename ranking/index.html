@@ -33,12 +33,11 @@
     .lead{font-size:clamp(1.08rem,3.4vw,1.4rem);color:var(--muted);max-width:760px;margin:0 0 18px}
     .updated{color:#8ee9f7;font-weight:900;margin:0 0 26px}
     .export-btn{margin-top:18px;font-size:.92rem;padding:12px 18px}
-    #historyPanel{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
-    #historyPanel[hidden]{display:none}
-    #historyPanel .hist-item{padding:11px 16px;font-size:.9rem}
-    #historyPanel .hist-item.active{outline:2px solid #8ee9f7;outline-offset:2px}
-    #historyPanel .hist-item[hidden]{display:none}
-    #historyBtn[hidden]{display:none}
+    .period-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 26px}
+    .period-row .updated{margin:0}
+    #periodSelect{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-weight:800;font-size:.9rem;font-family:inherit}
+    #periodSelect[hidden]{display:none}
+    #periodSelect option{background:#062338;color:#fff}
     .actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
     .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding-bottom:42px}
     .card{background:linear-gradient(160deg,rgba(10,45,73,.94),rgba(5,27,45,.94));border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.28)}
@@ -114,14 +113,15 @@
       <span class="eyebrow">Ranking que se mueve cada día</span>
       <h1>Ranking del <span class="accent">periodo.</span></h1>
       <p class="lead">El top 20 de ventas y afiliaciones del periodo.</p>
-      <p class="updated" id="updated"></p>
+      <div class="period-row">
+        <p class="updated" id="updated"></p>
+        <select id="periodSelect" aria-label="Ver otro periodo" hidden></select>
+      </div>
       <div class="actions">
         <a class="btn secondary" href="../hall-de-la-fama/">Hall de la Fama</a>
         <!-- TOP 2026 oculto (sin datos): descomenta para devolver el boton -->
         <!--<a class="btn secondary" href="../top-2026/">Top del año 2026</a>-->
-        <button class="btn secondary" id="historyBtn" type="button" aria-expanded="false" hidden>Periodos anteriores</button>
       </div>
-      <div id="historyPanel" hidden></div>
     </div>
     <section class="grid" id="grid" aria-label="Tablas del ranking del periodo"></section>
     <div id="proSection">
@@ -158,9 +158,6 @@
       var proGrid = document.getElementById("proGrid");
       var proCounts = document.getElementById("proCounts");
       var updatedEl = document.getElementById("updated");
-      var historyBtn = document.getElementById("historyBtn");
-      var historyPanel = document.getElementById("historyPanel");
-      var currentBtn = null;
 
       function el(tag, className, text) {
         var node = document.createElement(tag);
@@ -364,6 +361,7 @@
       document.getElementById("proSearch").addEventListener("input", filterPro);
 
       var proSection = document.getElementById("proSection");
+      var periodSelect = document.getElementById("periodSelect");
       var histPeriods = HISTORY_LIST.filter(function (periodo) {
         var tables = (Array.isArray(periodo.tablas) ? periodo.tablas : []).concat(Array.isArray(periodo.pro) ? periodo.pro : []);
         return tables.some(function (table) {
@@ -371,33 +369,22 @@
         });
       });
 
-      if (histPeriods.length && historyBtn && historyPanel) {
-        historyBtn.hidden = false;
-        historyBtn.addEventListener("click", function () {
-          var open = historyPanel.hidden;
-          historyPanel.hidden = !open;
-          historyBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      var views = [{ label: periodLabel(CURRENT) || "Periodo actual", data: CURRENT, closed: false }];
+      histPeriods.forEach(function (periodo) {
+        views.push({ label: periodLabel(periodo) || "Periodo", data: periodo, closed: true });
+      });
+      if (views.length > 1 && periodSelect) {
+        views.forEach(function (view, index) {
+          var option = document.createElement("option");
+          option.value = String(index);
+          option.textContent = view.label;
+          periodSelect.appendChild(option);
         });
-        histPeriods.forEach(function (periodo) {
-          var button = el("button", "btn secondary hist-item", periodLabel(periodo) || "Periodo");
-          button.type = "button";
-          button.addEventListener("click", function () {
-            historyPanel.querySelectorAll(".hist-item").forEach(function (item) { item.classList.remove("active"); });
-            button.classList.add("active");
-            if (currentBtn) currentBtn.hidden = false;
-            render(periodo, true);
-          });
-          historyPanel.appendChild(button);
+        periodSelect.hidden = false;
+        periodSelect.addEventListener("change", function () {
+          var view = views[parseInt(periodSelect.value, 10)] || views[0];
+          render(view.data, view.closed);
         });
-        currentBtn = el("button", "btn secondary hist-item", "Ver el periodo actual");
-        currentBtn.type = "button";
-        currentBtn.hidden = true;
-        currentBtn.addEventListener("click", function () {
-          historyPanel.querySelectorAll(".hist-item").forEach(function (item) { item.classList.remove("active"); });
-          render(CURRENT, false);
-          currentBtn.hidden = true;
-        });
-        historyPanel.appendChild(currentBtn);
       }
 
       render(CURRENT, false);
