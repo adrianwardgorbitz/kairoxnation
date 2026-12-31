@@ -40,7 +40,7 @@
 
 window.KAIROX_HALL = {
   // Mensaje visible mientras aún no hay periodos archivados.
-  mensajeVacio: "El primer Hall se publica al cierre del periodo 13",
-  detalleVacio: "Al cerrar el periodo, aquí quedan para siempre el campeón de ventas, el campeón de afiliaciones, los Pro 3 y Pro 2, el total de Pro 1 y el top 10 de ventas y afiliaciones. Sin campeones provisionales: solo datos verificados de Offix al cierre.",
+  mensajeVacio: "Aún no hay periodos cerrados.",
+  detalleVacio: "",
   periodos: []
 };

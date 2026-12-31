@@ -165,14 +165,14 @@
         card.appendChild(el("h3", "", titulo));
         var people = Array.isArray(personas) ? personas.slice(0, 10) : [];
         if (!people.length) {
-          card.appendChild(el("p", "desc", "Por publicar al cierre verificado del periodo."));
+          card.appendChild(el("p", "desc", "Sin datos en este periodo."));
         } else {
           var list = document.createElement("ol");
           people.forEach(function (person, index) {
             var item = document.createElement("li");
             item.appendChild(el("span", "rank", String(index + 1)));
             var who = el("div", "person");
-            who.appendChild(el("b", "", person.nombre || "Por publicar"));
+            who.appendChild(el("b", "", person.nombre || ""));
             if (person.nota) who.appendChild(el("span", "", person.nota));
             item.appendChild(who);
             if (person.dato) item.appendChild(el("div", "dato", person.dato));
@@ -188,7 +188,7 @@
         var pending = el("div", "pending");
         pending.appendChild(el("div", "medal", "\uD83C\uDFC6"));
         pending.appendChild(el("b", "", data.mensajeVacio || "El primer Hall se publica al cierre del periodo 13"));
-        pending.appendChild(el("p", "", data.detalleVacio || "Al cerrar el periodo, aquí quedan para siempre los campeones verificados de Offix."));
+        if (data.detalleVacio) pending.appendChild(el("p", "", data.detalleVacio));
         hall.appendChild(pending);
       }
 

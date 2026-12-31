@@ -184,10 +184,11 @@
 
         grid.innerHTML = "";
         if (!videos.length) {
-          count.textContent = "Estamos cargando el repositorio.";
+          count.textContent = "";
+          document.querySelector(".tools").hidden = true;
           grid.appendChild(emptyState(
-            "Los videos llegan muy pronto.",
-            "Mientras cargamos cada sesión aquí, puedes verlas directamente en el canal de YouTube de KairoX Nation y suscribirte para no perderte la próxima."
+            "Los videos llegan pronto.",
+            "Mientras tanto, puedes ver las sesiones en el canal de YouTube de KairoX Nation."
           ));
           return;
         }

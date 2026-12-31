@@ -1,7 +1,7 @@
 // ============================================================
 // TOP DEL AÑO 2026 KAIROX NATION — ARCHIVO EDITABLE
 // ============================================================
-// Alcance: KairoX es todos. El Top 2026 incluye a TODA la organización.
+// Alcance: toda la organización.
 // Solo publicar nombres y cifras verificadas en Offix.
 // Si una categoría aún no tiene dato verificado, deja su lista
 // vacía: la página mostrará «Por publicar» automáticamente.
@@ -29,26 +29,20 @@ window.KAIROX_TOP_2026 = {
     {
       id: "ventas",
       titulo: "Top ventas",
-      descripcion: "Las personas que más vendieron en 2026.",
+      descripcion: "Quienes más vendieron en 2026.",
       personas: []
     },
     {
       id: "afiliaciones",
       titulo: "Top afiliaciones",
-      descripcion: "Las personas que más socios afiliaron en 2026.",
+      descripcion: "Quienes más afiliaron en 2026.",
       personas: []
     },
     {
       id: "crecimiento",
       titulo: "Mayor crecimiento",
-      descripcion: "El mayor crecimiento del año en la organización.",
+      descripcion: "Quienes más crecieron en 2026.",
       personas: []
     },
-    {
-      id: "ingresos",
-      titulo: "Top ingresos",
-      descripcion: "Se publica solo con dato verificado y autorizado.",
-      personas: []
-    }
   ]
 };

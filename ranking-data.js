@@ -3,7 +3,7 @@
 // ============================================================
 // Dos tablas lado a lado: Ventas del periodo (izquierda) y
 // Afiliaciones del periodo (derecha). Top 20 cada una.
-// Alcance: KairoX es todos. Incluye a TODA la organización.
+// Alcance: toda la organización.
 // Se actualiza cada día con datos verificados de Offix.
 // Nunca publicar ganancias, comisiones ni Wallet.
 //
@@ -49,7 +49,7 @@ window.KAIROX_RANKING = {
     {
       id: "ventas",
       titulo: "Ventas del periodo",
-      descripcion: "Top 20 de ventas TOTAL QV del periodo, de toda la organización.",
+      descripcion: "Top 20 de ventas del periodo.",
       personas: [
         { nombre: "Hector Curilla Yangali", dato: "1.280 QV", posicionAnterior: null },
         { nombre: "Angie Dayanne Curilla Meza", dato: "1.221 QV", posicionAnterior: null },
@@ -76,7 +76,7 @@ window.KAIROX_RANKING = {
     {
       id: "afiliaciones",
       titulo: "Afiliaciones del periodo",
-      descripcion: "Top 20 de afiliaciones del periodo, de toda la organización.",
+      descripcion: "Top 20 de afiliaciones del periodo.",
       personas: [
         { nombre: "Cristian Manuel Ruiz Villalobos", dato: "3 · 326 puntos", posicionAnterior: null },
         { nombre: "Lourdes Soriano Uriarte", dato: "3 · 236 puntos", posicionAnterior: null },
@@ -105,7 +105,7 @@ window.KAIROX_RANKING = {
     {
       id: "pro1",
       titulo: "Pro 1",
-      descripcion: "Los 183 Pro 1 exclusivos del periodo, el 100%. 6 CP de 35+ PC-PV + 500 PC-PV.",
+      descripcion: "Los Pro 1 del periodo.",
       personas: [
         { nombre: "Hector Curilla Yangali" },
         { nombre: "Elsa Beatriz Herrera Sosa" },
@@ -295,7 +295,7 @@ window.KAIROX_RANKING = {
     {
       id: "pro2",
       titulo: "Pro 2",
-      descripcion: "Los 5 Pro 2 exclusivos del periodo. Pro 1 + 4 directos Pro 1.",
+      descripcion: "Los Pro 2 del periodo.",
       personas: [
         { nombre: "Glenda Gissela Meza Barrientos" },
         { nombre: "Kevin Jasmany Meza Barrientos" },
@@ -307,10 +307,10 @@ window.KAIROX_RANKING = {
     {
       id: "pro3",
       titulo: "Pro 3",
-      descripcion: "Pro 2 + 2 directos Pro 2 en el periodo.",
+      descripcion: "Los Pro 3 del periodo.",
       personas: [],
       vacioTitulo: "Aún sin Pro 3",
-      vacioTexto: "Aún sin Pro 3 en el periodo."
+      vacioTexto: ""
     }
   ]
 };

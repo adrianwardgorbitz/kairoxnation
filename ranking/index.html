@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ranking del periodo | KairoX Nation</title>
-  <meta name="description" content="Ranking del periodo de KairoX Nation: top 20 de ventas y afiliaciones de toda la organización, actualizado cada día.">
+  <meta name="description" content="Ranking del periodo de KairoX Nation: top 20 de ventas y afiliaciones.">
   <link rel="canonical" href="https://kairoxnation.com/ranking/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ranking del periodo | KairoX Nation">
@@ -108,12 +108,16 @@
       <h1>Ranking del <span class="accent">periodo.</span></h1>
       <p class="lead">El top 20 de ventas y afiliaciones del periodo.</p>
       <p class="updated" id="updated"></p>
+      <div class="actions">
+        <a class="btn secondary" href="../hall-de-la-fama/">Hall de la Fama</a>
+        <a class="btn secondary" href="../top-2026/">Top del año 2026</a>
+      </div>
     </div>
     <section class="grid" id="grid" aria-label="Tablas del ranking del periodo"></section>
     <div class="hero" style="padding-top:6px">
       <span class="eyebrow">Bono Cliente Preferente</span>
       <h1 style="font-size:clamp(2rem,7vw,3.6rem)">Pro <span class="accent">1 · 2 · 3</span></h1>
-      <p class="lead">Quienes califican Pro 1, Pro 2 y Pro 3 en el periodo vigente, de toda la organización. Cada persona va solo en su nivel Pro más alto: si es Pro 2 o Pro 3, no va en Pro 1. Validado en Offix antes de publicar.</p>
+      <p class="lead">Los Pro 1, Pro 2 y Pro 3 del periodo. Cada persona aparece en su nivel más alto.</p>
     </div>
     <div class="pro-tools">
       <div class="pro-counts" id="proCounts" aria-label="Conteos Pro"></div>
@@ -200,8 +204,8 @@
         card.dataset.expanded = "false";
         if (!people.length) {
           var pending = el("div", "pending");
-          pending.appendChild(el("b", "", table.vacioTitulo || "Por publicar"));
-          pending.appendChild(el("p", "", table.vacioTexto || "Validando en Offix Indicadores > Pro antes de anunciar nombres."));
+          pending.appendChild(el("b", "", table.vacioTitulo || "Sin datos en este periodo"));
+          if (table.vacioTexto) pending.appendChild(el("p", "", table.vacioTexto));
           card.appendChild(pending);
         } else {
           var list = document.createElement("ol");

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Top 2026 | KairoX Nation</title>
-  <meta name="description" content="Top del año 2026 de KairoX Nation: ventas, afiliaciones, mayor crecimiento e ingresos verificados.">
+  <meta name="description" content="Top del año 2026 de KairoX Nation.">
   <link rel="canonical" href="https://kairoxnation.com/top-2026/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Top 2026 | KairoX Nation">
@@ -88,7 +88,7 @@
     <div class="hero">
       <span class="eyebrow">Reconocimiento KairoX Nation</span>
       <h1>Top del año <span class="accent">2026.</span></h1>
-      <p class="lead">Quienes más vendieron, afiliaron y crecieron en 2026. Incluye a toda la organización.</p>
+      <p class="lead">Quienes más vendieron, afiliaron y crecieron en 2026.</p>
       <p class="updated" id="updated"></p>
     </div>
     <section class="grid" id="grid" aria-label="Categorías del Top 2026"></section>
@@ -109,7 +109,7 @@
       var data = window.KAIROX_TOP_2026 || { categorias: [] };
       var grid = document.getElementById("grid");
       if (data.actualizado) {
-        document.getElementById("updated").textContent = "Datos verificados al " + data.actualizado + ".";
+        document.getElementById("updated").textContent = "Actualizado al " + data.actualizado + ".";
       }
 
       function el(tag, className, text) {
@@ -119,7 +119,11 @@
         return node;
       }
 
-      (Array.isArray(data.categorias) ? data.categorias : []).forEach(function (category) {
+      var categorias = (Array.isArray(data.categorias) ? data.categorias : []).filter(function (c) {
+        return Array.isArray(c.personas) && c.personas.length;
+      });
+      if (!categorias.length) grid.hidden = true;
+      categorias.forEach(function (category) {
         var card = el("article", "card");
         card.appendChild(el("div", "cat", "Top 2026"));
         card.appendChild(el("h2", "", category.titulo || "Categoría"));
@@ -128,8 +132,8 @@
         var people = Array.isArray(category.personas) ? category.personas.slice(0, 10) : [];
         if (!people.length) {
           var pending = el("div", "pending");
-          pending.appendChild(el("b", "", "Por publicar"));
-          pending.appendChild(el("p", "", "Estamos verificando los datos antes de anunciar este top."));
+          pending.appendChild(el("b", "", "Sin datos"));
+          
           card.appendChild(pending);
         } else {
           var list = document.createElement("ol");
@@ -137,7 +141,7 @@
             var item = document.createElement("li");
             item.appendChild(el("span", "rank", String(index + 1)));
             var who = el("div", "person");
-            who.appendChild(el("b", "", person.nombre || "Por publicar"));
+            who.appendChild(el("b", "", person.nombre || ""));
             if (person.nota) who.appendChild(el("span", "", person.nota));
             item.appendChild(who);
             if (person.dato) item.appendChild(el("div", "dato", person.dato));
