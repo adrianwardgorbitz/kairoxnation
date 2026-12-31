@@ -32,6 +32,12 @@
     h1 .accent{display:block;color:#19c7e8}
     .lead{font-size:clamp(1.08rem,3.4vw,1.4rem);color:var(--muted);max-width:760px;margin:0 0 18px}
     .updated{color:#8ee9f7;font-weight:900;margin:0 0 26px}
+    .export-btn{margin-top:18px;font-size:.92rem;padding:12px 18px}
+    #historyPanel{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+    #historyPanel[hidden]{display:none}
+    #historyPanel .hist-item{padding:11px 16px;font-size:.9rem}
+    #historyPanel .hist-item.active{outline:2px solid #8ee9f7;outline-offset:2px}
+    #historyPanel .hist-item[hidden]{display:none}
     .actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
     .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding-bottom:42px}
     .card{background:linear-gradient(160deg,rgba(10,45,73,.94),rgba(5,27,45,.94));border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.28)}
@@ -111,9 +117,12 @@
       <div class="actions">
         <a class="btn secondary" href="../hall-de-la-fama/">Hall de la Fama</a>
         <a class="btn secondary" href="../top-2026/">Top del año 2026</a>
+        <button class="btn secondary" id="historyBtn" type="button" aria-expanded="false" hidden>Periodos anteriores</button>
       </div>
+      <div id="historyPanel" hidden></div>
     </div>
     <section class="grid" id="grid" aria-label="Tablas del ranking del periodo"></section>
+    <div id="proSection">
     <div class="hero" style="padding-top:6px">
       <span class="eyebrow">Bono Cliente Preferente</span>
       <h1 style="font-size:clamp(2rem,7vw,3.6rem)">Pro <span class="accent">1 · 2 · 3</span></h1>
@@ -124,12 +133,14 @@
       <label class="pro-search"><span class="sr-only" style="position:absolute;left:-9999px">Buscar persona Pro</span><input id="proSearch" type="search" placeholder="Busca tu nombre en Pro 1, 2 o 3…" autocomplete="off"><span class="pro-result" id="proResult"></span></label>
     </div>
     <section class="grid" id="proGrid" aria-label="Tabla Pro 1 2 3"></section>
+    </div>
   </main>
 
   <footer><div class="wrap"><span>KairoX Nation · Ranking del periodo</span><span><a href="../">Inteligencia Emocional</a> · <a href="../videos/">Videos</a> · <a href="../hall-de-la-fama/">Hall de la Fama</a> · <a href="../top-2026/">Top 2026</a> · <a href="../privacidad.html">Privacidad</a></span></div></footer>
 
   <script src="../assets-data.js"></script>
   <script src="../ranking-data.js"></script>
+  <script src="../ranking-history.js"></script>
   <script>
     (function () {
       var assets = window.KAIROX_ASSETS || {};
@@ -138,18 +149,38 @@
         document.getElementById("favicon").href = assets.logo;
       }
 
-      var data = window.KAIROX_RANKING || { tablas: [] };
+      var CURRENT = window.KAIROX_RANKING || { tablas: [], pro: [] };
+      var HISTORY = window.KAIROX_RANKING_HISTORY || [];
+      var HISTORY_LIST = Array.isArray(HISTORY) ? HISTORY : (Array.isArray(HISTORY.periodos) ? HISTORY.periodos : []);
       var grid = document.getElementById("grid");
-      var updated = [];
-      if (data.periodo) updated.push(String(data.periodo).replace(/-\d{4}/, ""));
-      if (data.actualizado) updated.push("actualizado " + String(data.actualizado).replace(/\s+\d{4}$/, ""));
-      if (updated.length) document.getElementById("updated").textContent = updated.join(" · ") + ".";
+      var proGrid = document.getElementById("proGrid");
+      var proCounts = document.getElementById("proCounts");
+      var updatedEl = document.getElementById("updated");
+      var historyBtn = document.getElementById("historyBtn");
+      var historyPanel = document.getElementById("historyPanel");
+      var currentBtn = null;
 
       function el(tag, className, text) {
         var node = document.createElement(tag);
         if (className) node.className = className;
         if (text) node.textContent = text;
         return node;
+      }
+
+      function periodLabel(data) {
+        return String(data.periodo || "").replace(/-\d{4}/, "");
+      }
+
+      function updatedLabel(data) {
+        return String(data.actualizado || "").replace(/\s+\d{4}$/, "");
+      }
+
+      function periodLine(data, closed) {
+        var parts = [];
+        if (data.periodo) parts.push(periodLabel(data));
+        if (closed) parts.push("periodo cerrado");
+        if (data.actualizado) parts.push("actualizado " + updatedLabel(data));
+        return parts.length ? parts.join(" \u00B7 ") + "." : "";
       }
 
       function movement(person, index) {
@@ -161,90 +192,60 @@
         return el("span", "move same", "\u2014");
       }
 
-      (Array.isArray(data.tablas) ? data.tablas : []).forEach(function (table) {
-        var card = el("article", "card");
-        card.appendChild(el("div", "cat", "Top 20 del periodo"));
-        card.appendChild(el("h2", "", table.titulo || "Ranking"));
-        if (table.descripcion) card.appendChild(el("p", "desc", table.descripcion));
+      function slug(text) {
+        return String(text || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      }
 
-        var people = Array.isArray(table.personas) ? table.personas.slice(0, 20) : [];
-        if (!people.length) {
-          var pending = el("div", "pending");
-          pending.appendChild(el("b", "", "Por publicar"));
-          pending.appendChild(el("p", "", "Estamos verificando los datos de Offix antes de anunciar este ranking."));
-          card.appendChild(pending);
-        } else {
-          var list = document.createElement("ol");
-          people.forEach(function (person, index) {
-            var item = document.createElement("li");
-            item.appendChild(el("span", "rank", String(index + 1)));
-            var who = el("div", "person");
-            who.appendChild(el("b", "", person.nombre || "Por publicar"));
-            if (person.nota) who.appendChild(el("span", "", person.nota));
-            item.appendChild(who);
-            item.appendChild(movement(person, index));
-            if (person.dato) item.appendChild(el("div", "dato", person.dato));
-            list.appendChild(item);
-          });
-          card.appendChild(list);
-        }
-        grid.appendChild(card);
-      });
-      var proGrid = document.getElementById("proGrid");
-      var proCounts = document.getElementById("proCounts");
-      (Array.isArray(data.pro) ? data.pro : []).forEach(function (table) {
-        var count = Array.isArray(table.personas) ? table.personas.length : 0;
-        proCounts.appendChild(el("span", "pro-count", (table.titulo || "Pro") + ": " + count));
-        var card = el("article", "card");
-        card.dataset.proId = table.id || "";
-        card.appendChild(el("div", "cat", "Periodo vigente · " + count + (count === 1 ? " persona" : " personas")));
-        card.appendChild(el("h2", "", table.titulo || "Pro"));
-        if (table.descripcion) card.appendChild(el("p", "desc", table.descripcion));
-        var people = Array.isArray(table.personas) ? table.personas : [];
-        card.dataset.expanded = "false";
-        if (!people.length) {
-          var pending = el("div", "pending");
-          pending.appendChild(el("b", "", table.vacioTitulo || "Sin datos en este periodo"));
-          if (table.vacioTexto) pending.appendChild(el("p", "", table.vacioTexto));
-          card.appendChild(pending);
-        } else {
-          var list = document.createElement("ol");
-          list.className = "pro-list" + (table.id === "pro1" ? " pro1-list" : "");
-          people.forEach(function (person, index) {
-            var item = document.createElement("li");
-            if (index >= 5) item.className = "pro-extra pro-hidden";
-            item.dataset.nombre = (person.nombre || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-            item.appendChild(el("span", "rank", String(index + 1)));
-            var who = el("div", "person");
-            who.appendChild(el("b", "", person.nombre || "Por publicar"));
-            if (person.nota) who.appendChild(el("span", "", person.nota));
-            item.appendChild(who);
-            if (person.dato) item.appendChild(el("div", "dato", person.dato));
-            list.appendChild(item);
-          });
-          card.appendChild(list);
-          var empty = el("div", "pro-empty-search", "Sin resultados en este nivel.");
-          card.appendChild(empty);
-          if (people.length > 5) {
-            var expandBtn = el("button", "btn secondary pro-expand", "Expandir · ver los " + people.length);
-            expandBtn.type = "button";
-            expandBtn.setAttribute("aria-expanded", "false");
-            expandBtn.addEventListener("click", function () {
-              var expanded = card.dataset.expanded !== "true";
-              card.dataset.expanded = expanded ? "true" : "false";
-              expandBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
-              expandBtn.textContent = expanded ? "Contraer · ver top 5" : "Expandir · ver los " + people.length;
-              if (typeof filterPro === "function") filterPro();
-            });
-            card.appendChild(expandBtn);
-          }
-        }
-        card.appendChild(el("div", "pro-total", "Total " + (table.titulo || "Pro") + ": " + count));
-        proGrid.appendChild(card);
-      });
-      var proSearch = document.getElementById("proSearch");
-      var proResult = document.getElementById("proResult");
+      function csvCell(value) {
+        return '"' + String(value === null || value === undefined ? "" : value).replace(/"/g, '""') + '"';
+      }
+
+      function periodParts(data) {
+        var raw = String(data.periodo || "");
+        var match = raw.match(/Periodo\s*(\d+)\s*-\s*(\d{4})\s*[\u00B7-]?\s*semanas\s*([0-9-]+)/i);
+        if (match) return { numero: match[1], anio: match[2], semanas: match[3] };
+        return { numero: raw.replace(/-\d{4}/, ""), anio: "", semanas: "" };
+      }
+
+      function exportCsv(tableTitle, rows, data, closed) {
+        var parts = periodParts(data);
+        var lines = [];
+        lines.push([csvCell("KairoX Nation"), csvCell("Ranking del periodo")].join(","));
+        lines.push([csvCell("Periodo"), csvCell(parts.numero)].join(","));
+        if (parts.anio) lines.push([csvCell("A\u00F1o"), csvCell(parts.anio)].join(","));
+        if (parts.semanas) lines.push([csvCell("Semanas"), csvCell(parts.semanas)].join(","));
+        lines.push([csvCell("Estado"), csvCell(closed ? "Cerrado" : "En curso")].join(","));
+        lines.push([csvCell("Actualizado"), csvCell(data.actualizado || "")].join(","));
+        lines.push("");
+        lines.push([csvCell("Tabla"), csvCell(tableTitle)].join(","));
+        lines.push([csvCell("Posicion"), csvCell("Nombre"), csvCell("Dato")].join(","));
+        rows.forEach(function (person, index) {
+          lines.push([csvCell(index + 1), csvCell(person.nombre || ""), csvCell(person.dato || "")].join(","));
+        });
+        var csv = "\uFEFF" + lines.join("\r\n") + "\r\n";
+        var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = "kairox-" + (slug(periodLabel(data)) || "periodo") + "-" + (slug(tableTitle) || "ranking") + ".csv";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      }
+
+      function exportButton(tableTitle, rows, data, closed) {
+        if (!rows.length) return null;
+        var button = el("button", "btn secondary export-btn", "Exportar a hoja de c\u00E1lculo");
+        button.type = "button";
+        button.addEventListener("click", function () { exportCsv(tableTitle, rows, data, closed); });
+        return button;
+      }
+
       function filterPro() {
+        var proSearch = document.getElementById("proSearch");
+        var proResult = document.getElementById("proResult");
         var q = proSearch.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         var total = 0;
         proGrid.querySelectorAll(".card").forEach(function (card) {
@@ -263,7 +264,135 @@
         });
         proResult.textContent = q ? total + (total === 1 ? " resultado" : " resultados") : "";
       }
-      proSearch.addEventListener("input", filterPro);
+
+      function render(data, closed) {
+        grid.innerHTML = "";
+        proGrid.innerHTML = "";
+        proCounts.innerHTML = "";
+        if (proSection) proSection.hidden = !(Array.isArray(data.pro) && data.pro.length);
+        updatedEl.textContent = periodLine(data, closed);
+
+        (Array.isArray(data.tablas) ? data.tablas : []).forEach(function (table) {
+          var people = Array.isArray(table.personas) ? table.personas.slice(0, 20) : [];
+          if (!people.length) return;
+          var card = el("article", "card");
+          card.appendChild(el("div", "cat", "Top 20 del periodo"));
+          card.appendChild(el("h2", "", table.titulo || "Ranking"));
+          if (table.descripcion) card.appendChild(el("p", "desc", table.descripcion));
+          var list = document.createElement("ol");
+          people.forEach(function (person, index) {
+            var item = document.createElement("li");
+            item.appendChild(el("span", "rank", String(index + 1)));
+            var who = el("div", "person");
+            who.appendChild(el("b", "", person.nombre || ""));
+            if (person.nota) who.appendChild(el("span", "", person.nota));
+            item.appendChild(who);
+            item.appendChild(movement(person, index));
+            if (person.dato) item.appendChild(el("div", "dato", person.dato));
+            list.appendChild(item);
+          });
+          card.appendChild(list);
+          var csvBtn = exportButton(table.titulo || "Ranking", people, data, closed);
+          if (csvBtn) card.appendChild(csvBtn);
+          grid.appendChild(card);
+        });
+
+        (Array.isArray(data.pro) ? data.pro : []).forEach(function (table) {
+          var count = Array.isArray(table.personas) ? table.personas.length : 0;
+          proCounts.appendChild(el("span", "pro-count", (table.titulo || "Pro") + ": " + count));
+          var card = el("article", "card");
+          card.dataset.proId = table.id || "";
+          card.appendChild(el("div", "cat", (closed ? "Periodo cerrado" : "Periodo vigente") + " \u00B7 " + count + (count === 1 ? " persona" : " personas")));
+          card.appendChild(el("h2", "", table.titulo || "Pro"));
+          if (table.descripcion) card.appendChild(el("p", "desc", table.descripcion));
+          var people = Array.isArray(table.personas) ? table.personas : [];
+          card.dataset.expanded = "false";
+          if (!people.length) {
+            var pending = el("div", "pending");
+            pending.appendChild(el("b", "", table.vacioTitulo || "Sin datos en este periodo"));
+            if (table.vacioTexto) pending.appendChild(el("p", "", table.vacioTexto));
+            card.appendChild(pending);
+          } else {
+            var list = document.createElement("ol");
+            list.className = "pro-list" + (table.id === "pro1" ? " pro1-list" : "");
+            people.forEach(function (person, index) {
+              var item = document.createElement("li");
+              if (index >= 5) item.className = "pro-extra pro-hidden";
+              item.dataset.nombre = (person.nombre || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+              item.appendChild(el("span", "rank", String(index + 1)));
+              var who = el("div", "person");
+              who.appendChild(el("b", "", person.nombre || ""));
+              if (person.nota) who.appendChild(el("span", "", person.nota));
+              item.appendChild(who);
+              if (person.dato) item.appendChild(el("div", "dato", person.dato));
+              list.appendChild(item);
+            });
+            card.appendChild(list);
+            var empty = el("div", "pro-empty-search", "Sin resultados en este nivel.");
+            card.appendChild(empty);
+            if (people.length > 5) {
+              var expandBtn = el("button", "btn secondary pro-expand", "Expandir \u00B7 ver los " + people.length);
+              expandBtn.type = "button";
+              expandBtn.setAttribute("aria-expanded", "false");
+              expandBtn.addEventListener("click", function () {
+                var expanded = card.dataset.expanded !== "true";
+                card.dataset.expanded = expanded ? "true" : "false";
+                expandBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
+                expandBtn.textContent = expanded ? "Contraer \u00B7 ver top 5" : "Expandir \u00B7 ver los " + people.length;
+                filterPro();
+              });
+              card.appendChild(expandBtn);
+            }
+            var proCsv = exportButton(table.titulo || "Pro", people, data, closed);
+            if (proCsv) card.appendChild(proCsv);
+          }
+          card.appendChild(el("div", "pro-total", "Total " + (table.titulo || "Pro") + ": " + count));
+          proGrid.appendChild(card);
+        });
+
+        filterPro();
+      }
+
+      document.getElementById("proSearch").addEventListener("input", filterPro);
+
+      var proSection = document.getElementById("proSection");
+      var histPeriods = HISTORY_LIST.filter(function (periodo) {
+        var tables = (Array.isArray(periodo.tablas) ? periodo.tablas : []).concat(Array.isArray(periodo.pro) ? periodo.pro : []);
+        return tables.some(function (table) {
+          return Array.isArray(table.personas) && table.personas.length;
+        });
+      });
+
+      if (histPeriods.length && historyBtn && historyPanel) {
+        historyBtn.hidden = false;
+        historyBtn.addEventListener("click", function () {
+          var open = historyPanel.hidden;
+          historyPanel.hidden = !open;
+          historyBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        histPeriods.forEach(function (periodo) {
+          var button = el("button", "btn secondary hist-item", periodLabel(periodo) || "Periodo");
+          button.type = "button";
+          button.addEventListener("click", function () {
+            historyPanel.querySelectorAll(".hist-item").forEach(function (item) { item.classList.remove("active"); });
+            button.classList.add("active");
+            if (currentBtn) currentBtn.hidden = false;
+            render(periodo, true);
+          });
+          historyPanel.appendChild(button);
+        });
+        currentBtn = el("button", "btn secondary hist-item", "Ver el periodo actual");
+        currentBtn.type = "button";
+        currentBtn.hidden = true;
+        currentBtn.addEventListener("click", function () {
+          historyPanel.querySelectorAll(".hist-item").forEach(function (item) { item.classList.remove("active"); });
+          render(CURRENT, false);
+          currentBtn.hidden = true;
+        });
+        historyPanel.appendChild(currentBtn);
+      }
+
+      render(CURRENT, false);
     })();
   </script>
 <script>
