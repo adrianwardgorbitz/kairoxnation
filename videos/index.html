@@ -54,16 +54,17 @@
     footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
     @media(max-width:820px){.grid{grid-template-columns:1fr}.hero{padding-top:28px}.navlinks a{padding:8px 10px;font-size:.86rem}.brand span{display:none}}
 
-    .navright{display:flex;align-items:center;gap:10px}
-    .burger{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;padding:0}
-    .burger span{display:block;width:20px;height:2px;background:#dff7ff;border-radius:2px;transition:transform .18s,opacity .18s}
-    .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .navin{position:relative}
+    .navright{display:flex;align-items:center;gap:8px}
+    .burger{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.06);display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;padding:0}
+    .burger span{display:block;width:15px;height:1.5px;background:#dff7ff;border-radius:2px;transition:transform .18s,opacity .18s}
+    .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
     .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
-    .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-    .menu{display:flex;flex-direction:column;gap:2px;padding:6px 0 14px;max-height:calc(100vh - 80px);overflow:auto}
+    .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+    .menu{position:absolute;top:calc(100% + 6px);right:0;z-index:25;min-width:196px;display:flex;flex-direction:column;gap:1px;padding:6px;background:#08243a;border:1px solid var(--line);border-radius:13px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
     .menu[hidden]{display:none}
-    .menu a{display:block;padding:13px 6px;font-weight:800;font-size:1rem;text-decoration:none;color:#dff7ff;border-bottom:1px solid rgba(255,255,255,.07)}
-    .menu a:last-child{border-bottom:0}
+    .menu a{display:block;padding:9px 11px;border-radius:8px;font-weight:700;font-size:.85rem;text-decoration:none;color:#dff7ff;white-space:nowrap}
+    .menu a:hover{background:rgba(0,180,200,.15)}
     .menu a[aria-current="page"]{color:#8ee9f7}
   </style>
 </head>
@@ -73,15 +74,16 @@
     <div class="navright">
       <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     </div>
-  </div>
-  <nav class="menu" id="menu" hidden aria-label="Secciones">
+
+    <nav class="menu" id="menu" hidden aria-label="Secciones">
       <a href="../">Inteligencia Emocional</a>
       <a href="../videos/" aria-current="page">Videos</a>
       <a href="../ranking/">Ranking del periodo</a>
       <a href="../hall-de-la-fama/">Hall de la Fama</a>
       <a href="../top-2026/">Top 2026</a>
       <a href="../privacidad.html">Privacidad</a>
-  </nav>
+    </nav>
+  </div>
 </header>
 
   <main class="wrap">
@@ -230,9 +232,12 @@
     b.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
     m.hidden = !open;
   }
-  b.addEventListener('click', function () { set(m.hidden); });
+  b.addEventListener('click', function (e) { e.stopPropagation(); set(m.hidden); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
   m.addEventListener('click', function (e) { if (e.target.tagName === 'A') set(false); });
+  document.addEventListener('click', function (e) {
+    if (!m.hidden && !m.contains(e.target) && e.target !== b && !b.contains(e.target)) set(false);
+  });
 })();
 </script>
 </body>
