@@ -282,7 +282,8 @@
           var people = Array.isArray(table.personas) ? table.personas.slice(0, 20) : [];
           if (!people.length) return;
           var card = el("article", "card");
-          card.appendChild(el("div", "cat", "Top 20 del periodo"));
+          var periodTag = periodLabel(data);
+          card.appendChild(el("div", "cat", (periodTag ? periodTag + " \u00B7 " : "") + "Top 20"));
           card.appendChild(el("h2", "", table.titulo || "Ranking"));
           if (table.descripcion) card.appendChild(el("p", "desc", table.descripcion));
           var list = document.createElement("ol");
@@ -308,7 +309,8 @@
           proCounts.appendChild(el("span", "pro-count", (table.titulo || "Pro") + ": " + count));
           var card = el("article", "card");
           card.dataset.proId = table.id || "";
-          card.appendChild(el("div", "cat", (closed ? "Periodo cerrado" : "Periodo vigente") + " \u00B7 " + count + (count === 1 ? " persona" : " personas")));
+          var proTag = periodLabel(data);
+          card.appendChild(el("div", "cat", (proTag ? proTag + " \u00B7 " : "") + count + (count === 1 ? " persona" : " personas") + (closed ? " \u00B7 cerrado" : "")));
           card.appendChild(el("h2", "", table.titulo || "Pro"));
           if (table.descripcion) card.appendChild(el("p", "desc", table.descripcion));
           var people = Array.isArray(table.personas) ? table.personas : [];
