@@ -273,18 +273,24 @@
       accessHero.textContent = open ? 'Acceder ahora' : 'Acceder · La sala se abre 10 minutos antes';
       accessHero.classList.toggle('disabled', !open);
       accessHero.setAttribute('aria-disabled', open ? 'false' : 'true');
-      if (open && cfg.meetUrl) { accessHero.href = cfg.meetUrl; accessHero.target = '_blank'; accessHero.rel = 'noopener'; }
-      else { accessHero.href = '#registro'; accessHero.removeAttribute('target'); accessHero.removeAttribute('rel'); }
+      // Acceder nunca abre el Meet directo: siempre pasa antes por el
+      // registro (nombre/correo). Al guardar, el formulario redirige.
+      accessHero.href = '#registro';
+      accessHero.removeAttribute('target');
+      accessHero.removeAttribute('rel');
       if (!open) $('accessStatus').textContent = accessOpenText();
-      else if ($('accessStatus').textContent === accessOpenText()) $('accessStatus').textContent = 'La sala ya está abierta.';
+      else if ($('accessStatus').textContent === accessOpenText()) $('accessStatus').textContent = 'La sala ya está abierta. Deja tu nombre y correo para entrar.';
     }
-    $('accessHeroBtn').addEventListener('click', event => {
-      if (!accessOpen()) {
-        event.preventDefault();
-        $('accessStatus').textContent = accessOpenText();
-        document.getElementById('registro').scrollIntoView({behavior:'smooth'});
-      }
-    });
+    function goToRegister(event) {
+      event.preventDefault();
+      $('accessStatus').textContent = accessOpen()
+        ? 'La sala ya está abierta. Deja tu nombre y correo para entrar.'
+        : accessOpenText();
+      document.getElementById('registro').scrollIntoView({behavior:'smooth'});
+      setTimeout(() => { try { $('name').focus({preventScroll:true}); } catch (e) {} }, 600);
+    }
+    $('accessHeroBtn').addEventListener('click', goToRegister);
+    document.querySelectorAll('[data-access-link]').forEach(a => a.addEventListener('click', goToRegister));
     refreshAccess();
 
     function tick() {
@@ -306,8 +312,9 @@
       const status = $('status');
       const open = accessOpen();
       const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      const saved = !!(name && validEmail && consent && brevo.action);
 
-      if (validEmail && consent && brevo.action) {
+      if (saved) {
         const form = document.createElement('form');
         form.method = brevo.method || 'POST';
         form.action = brevo.action;
@@ -332,10 +339,11 @@
       }
 
       if (!open) {
-        if (validEmail && consent && brevo.action) {
+        if (saved) {
           status.textContent = 'Registro guardado. ' + accessOpenText() + ' Revisa tu correo para confirmar si te lo pedimos.';
-        } else if (!name && !email) {
+        } else if (!name) {
           status.textContent = 'Completa tu nombre y correo para registrarte. ' + accessOpenText();
+          $('name').focus();
         } else if (!validEmail) {
           status.textContent = 'Ese correo no parece válido, así que no quedaste en la lista. ' + accessOpenText();
         } else if (!consent) {
@@ -346,10 +354,24 @@
         return;
       }
 
-      if (cfg.meetUrl) window.open(cfg.meetUrl, '_blank', 'noopener');
-      status.textContent = (validEmail && consent && brevo.action)
-        ? 'Registro enviado. Te abrimos el Meet; revisa tu correo para confirmar si te lo pedimos.'
-        : 'Te abrimos el Meet. Si quieres el aviso de la próxima sesión, deja tu nombre y correo y marca la casilla.';
+      // Dentro de la ventana (desde 10 min antes): solo tras guardar el
+      // registro se redirige automáticamente al Meet. La breve espera deja
+      // salir el envío a Brevo y el respaldo antes de cambiar de página.
+      if (saved) {
+        status.textContent = 'Registro guardado. Te estamos llevando a la sala…';
+        $('accessBtn').disabled = true;
+        setTimeout(() => { if (cfg.meetUrl) window.location.href = cfg.meetUrl; }, 900);
+      } else if (!name) {
+        status.textContent = 'La sala ya está abierta. Deja tu nombre y correo para entrar.';
+        $('name').focus();
+      } else if (!validEmail) {
+        status.textContent = 'La sala ya está abierta. Deja un correo válido y marca la casilla para registrarte y entrar.';
+        $('email').focus();
+      } else if (!consent) {
+        status.textContent = 'La sala ya está abierta. Marca la casilla para guardar tu registro y entrar.';
+      } else {
+        status.textContent = 'La sala ya está abierta, pero el registro por correo se está activando.';
+      }
     });
   </script>
 
@@ -429,24 +451,31 @@
       if (!name) { status.textContent = 'Pon tu nombre, por favor.'; $id('popName').focus(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = 'Ese correo no parece válido.'; $id('popEmail').focus(); return; }
 
+      let saved = false;
       if (consent) {
-        send(name, email, true);
-        if (window.kxBackupToSheet) window.kxBackupToSheet(name, email);
-        try { localStorage.setItem(DONE, '1'); } catch (e) {}
+        saved = send(name, email, true);
+        if (saved) {
+          if (window.kxBackupToSheet) window.kxBackupToSheet(name, email);
+          try { localStorage.setItem(DONE, '1'); } catch (e) {}
+        }
       }
 
       if (!open) {
-        status.textContent = consent
+        status.textContent = saved
           ? 'Registro guardado. ' + openText
           : 'Marca la casilla para guardar tu registro. ' + openText;
         return;
       }
 
-      if (meet) window.open(meet, '_blank', 'noopener');
-      status.textContent = consent
-        ? 'Listo. Te abrimos la sesión y te enviamos un correo para confirmar.'
-        : 'Te abrimos la sesión. Si quieres los avisos, marca la casilla.';
-      setTimeout(close, consent ? 900 : 1400);
+      // Dentro de la ventana: tras guardar, redirección automática al Meet
+      // (breve espera para que salga el envío a Brevo y el respaldo).
+      if (saved) {
+        status.textContent = 'Registro guardado. Te estamos llevando a la sala…';
+        $id('popBtn').disabled = true;
+        setTimeout(() => { if (meet) window.location.href = meet; }, 900);
+      } else {
+        status.textContent = 'La sala ya está abierta. Marca la casilla para guardar tu registro y entrar.';
+      }
     });
   })();
   </script>
