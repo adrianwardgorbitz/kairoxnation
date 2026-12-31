@@ -48,6 +48,8 @@
     .pop-consent{display:flex;gap:9px;align-items:flex-start;margin:0 0 14px;color:var(--muted);font-size:.8rem;font-weight:600}
     .pop-consent input{margin-top:2px;width:17px;height:17px;accent-color:var(--teal);flex:0 0 auto}
     .pop-status{min-height:18px;margin:8px 0 0;font-size:.86rem;font-weight:800;line-height:1.35;color:#8ee9f7}
+    .pop-status.ok,.status.ok{display:block;margin-top:12px;padding:12px 14px;border-radius:14px;background:#8ee9f7;color:#04222b;font-size:1rem;font-weight:900;line-height:1.25}
+    .pop-status.ok small,.status.ok small{display:block;margin-top:4px;font-size:.76rem;font-weight:800;color:#04222b;opacity:.8}
     button[disabled]{opacity:.65;cursor:not-allowed}
     .pop-skip{display:block;width:100%;margin-top:8px;background:none;border:0;color:#8fb3c7;font-size:.84rem;font-weight:700;cursor:pointer;padding:6px;text-decoration:underline}
 
@@ -310,6 +312,20 @@
 
     function lastRegistered() { try { return localStorage.getItem('kx_registrado_email') || ''; } catch (e) { return ''; } }
     function markRegistered(email) { try { localStorage.setItem('kx_registrado_email', String(email).toLowerCase()); } catch (e) {} }
+    function showRegistered(el, cls, detail) {
+      if (!el) return;
+      el.className = cls + ' ok';
+      el.textContent = '';
+      el.appendChild(document.createTextNode('\u00A1Listo! Ya est\u00E1s registrado.'));
+      if (detail) { var small = document.createElement('small'); small.textContent = detail; el.appendChild(small); }
+    }
+    function showRegistered(el, cls, detail) {
+      if (!el) return;
+      el.className = cls + ' ok';
+      el.textContent = '';
+      el.appendChild(document.createTextNode('\u00A1Listo! Ya est\u00E1s registrado.'));
+      if (detail) { var small = document.createElement('small'); small.textContent = detail; el.appendChild(small); }
+    }
     let sending = false;
 
     $('registerForm').addEventListener('submit', event => {
@@ -325,7 +341,7 @@
       const saved = !!(name && validEmail && consent && brevo.action);
 
       if (saved && lastRegistered() === email.toLowerCase()) {
-        status.textContent = 'Ya estabas registrado con este correo. ' + (open ? 'Te estamos llevando a la sala…' : accessOpenText());
+        showRegistered(status, 'status', open ? 'Te estamos llevando a la sala…' : accessOpenText());
         if (open && cfg.meetUrl) { $('accessBtn').disabled = true; setTimeout(() => { window.location.href = cfg.meetUrl; }, 700); }
         return;
       }
@@ -361,7 +377,7 @@
 
       if (!open) {
         if (saved) {
-          status.textContent = '\u2713 Listo, quedaste registrado. No hace falta que vuelvas a enviarlo. ' + accessOpenText();
+          showRegistered(status, 'status', 'No hace falta que lo env\u00EDes otra vez. ' + accessOpenText());
           $('accessBtn').textContent = '\u2713 Registrado';
           $('registerForm').removeAttribute('aria-busy');
         } else if (!name) {
@@ -480,7 +496,7 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = 'Ese correo no parece válido.'; $id('popEmail').focus(); return; }
 
       if (consent && lastRegistered() === email.toLowerCase()) {
-        status.textContent = '\u2713 Ya estabas registrado con este correo. No hace falta enviarlo otra vez.';
+        showRegistered(status, 'pop-status', 'No hace falta que lo env\u00EDes otra vez.');
         $id('popBtn').disabled = true;
         $id('popBtn').textContent = '\u2713 Registrado';
         try { localStorage.setItem(DONE, '1'); } catch (e) {}
@@ -503,7 +519,7 @@
 
       if (!open) {
         if (saved) {
-          status.textContent = '\u2713 Listo, quedaste registrado. ' + openText;
+          showRegistered(status, 'pop-status', 'No hace falta que lo env\u00EDes otra vez. ' + openText);
           $id('popBtn').textContent = '\u2713 Registrado';
           $id('popForm').removeAttribute('aria-busy');
         } else {
