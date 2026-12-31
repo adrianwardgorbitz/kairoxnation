@@ -47,7 +47,8 @@
     .pop-card input[type=text],.pop-card input[type=email]{padding:12px 14px;border-radius:12px;font-size:1rem;margin-bottom:10px}
     .pop-consent{display:flex;gap:9px;align-items:flex-start;margin:0 0 14px;color:var(--muted);font-size:.8rem;font-weight:600}
     .pop-consent input{margin-top:2px;width:17px;height:17px;accent-color:var(--teal);flex:0 0 auto}
-    .pop-status{min-height:18px;margin:8px 0 0;font-size:.82rem;font-weight:800;color:#8ee9f7}
+    .pop-status{min-height:18px;margin:8px 0 0;font-size:.86rem;font-weight:800;line-height:1.35;color:#8ee9f7}
+    button[disabled]{opacity:.65;cursor:not-allowed}
     .pop-skip{display:block;width:100%;margin-top:8px;background:none;border:0;color:#8fb3c7;font-size:.84rem;font-weight:700;cursor:pointer;padding:6px;text-decoration:underline}
 
     .navin{position:relative}
@@ -272,7 +273,7 @@
       const open = accessOpen();
       document.querySelectorAll('[data-access-link]').forEach(a => { a.textContent = open ? 'Acceder ahora' : 'Registrarme'; });
       $('calendarBtn').href = calendarHref;
-      $('accessBtn').textContent = open ? 'Acceder' : 'Registrarme';
+      if (!$('accessBtn').disabled) $('accessBtn').textContent = open ? 'Acceder' : 'Registrarme';
       const accessHero = $('accessHeroBtn');
       accessHero.textContent = open ? 'Acceder ahora' : 'Acceder · La sala se abre 10 minutos antes';
       accessHero.classList.toggle('disabled', !open);
@@ -307,8 +308,13 @@
     }
     tick(); setInterval(() => { tick(); refreshAccess(); }, 1000);
 
+    function lastRegistered() { try { return localStorage.getItem('kx_registrado_email') || ''; } catch (e) { return ''; } }
+    function markRegistered(email) { try { localStorage.setItem('kx_registrado_email', String(email).toLowerCase()); } catch (e) {} }
+    let sending = false;
+
     $('registerForm').addEventListener('submit', event => {
       event.preventDefault();
+      if (sending) return;
       const name = $('name').value.trim();
       const email = $('email').value.trim();
       const country = $('country').value.trim();
@@ -318,7 +324,18 @@
       const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
       const saved = !!(name && validEmail && consent && brevo.action);
 
+      if (saved && lastRegistered() === email.toLowerCase()) {
+        status.textContent = 'Ya estabas registrado con este correo. ' + (open ? 'Te estamos llevando a la sala…' : accessOpenText());
+        if (open && cfg.meetUrl) { $('accessBtn').disabled = true; setTimeout(() => { window.location.href = cfg.meetUrl; }, 700); }
+        return;
+      }
+
       if (saved) {
+        sending = true;
+        $('accessBtn').disabled = true;
+        $('accessBtn').textContent = 'Enviando…';
+        $('registerForm').setAttribute('aria-busy', 'true');
+        markRegistered(email);
         const form = document.createElement('form');
         form.method = brevo.method || 'POST';
         form.action = brevo.action;
@@ -344,7 +361,9 @@
 
       if (!open) {
         if (saved) {
-          status.textContent = 'Registro guardado. ' + accessOpenText() + ' Revisa tu correo para confirmar si te lo pedimos.';
+          status.textContent = '\u2713 Listo, quedaste registrado. No hace falta que vuelvas a enviarlo. ' + accessOpenText();
+          $('accessBtn').textContent = '\u2713 Registrado';
+          $('registerForm').removeAttribute('aria-busy');
         } else if (!name) {
           status.textContent = 'Completa tu nombre y correo para registrarte. ' + accessOpenText();
           $('name').focus();
@@ -435,15 +454,20 @@
 
     function refreshPop() {
       const open = !!(window.kxAccessOpen && window.kxAccessOpen());
-      $id('popBtn').textContent = open ? 'Acceder' : 'Registrarme';
+      if (!$id('popBtn').disabled) $id('popBtn').textContent = open ? 'Acceder' : 'Registrarme';
       $id('popSub').textContent = open
         ? 'Deja tu nombre y correo y entras a la sesión.'
         : 'Deja tu nombre y correo para registrarte. La sala se abre 10 minutos antes de la sesión.';
     }
     refreshPop(); setInterval(refreshPop, 1000);
 
+    function lastRegistered() { try { return localStorage.getItem('kx_registrado_email') || ''; } catch (e) { return ''; } }
+    function markRegistered(email) { try { localStorage.setItem('kx_registrado_email', String(email).toLowerCase()); } catch (e) {} }
+    let popSending = false;
+
     $id('popForm').addEventListener('submit', event => {
       event.preventDefault();
+      if (popSending) return;
       const name = $id('popName').value.trim();
       const email = $id('popEmail').value.trim();
       const consent = $id('popConsent').checked;
@@ -455,8 +479,21 @@
       if (!name) { status.textContent = 'Pon tu nombre, por favor.'; $id('popName').focus(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = 'Ese correo no parece válido.'; $id('popEmail').focus(); return; }
 
+      if (consent && lastRegistered() === email.toLowerCase()) {
+        status.textContent = '\u2713 Ya estabas registrado con este correo. No hace falta enviarlo otra vez.';
+        $id('popBtn').disabled = true;
+        $id('popBtn').textContent = '\u2713 Registrado';
+        try { localStorage.setItem(DONE, '1'); } catch (e) {}
+        return;
+      }
+
       let saved = false;
       if (consent) {
+        popSending = true;
+        $id('popBtn').disabled = true;
+        $id('popBtn').textContent = 'Enviando…';
+        $id('popForm').setAttribute('aria-busy', 'true');
+        markRegistered(email);
         saved = send(name, email, true);
         if (saved) {
           if (window.kxBackupToSheet) window.kxBackupToSheet(name, email);
@@ -465,9 +502,13 @@
       }
 
       if (!open) {
-        status.textContent = saved
-          ? 'Registro guardado. ' + openText
-          : 'Marca la casilla para guardar tu registro. ' + openText;
+        if (saved) {
+          status.textContent = '\u2713 Listo, quedaste registrado. ' + openText;
+          $id('popBtn').textContent = '\u2713 Registrado';
+          $id('popForm').removeAttribute('aria-busy');
+        } else {
+          status.textContent = 'Marca la casilla para guardar tu registro. ' + openText;
+        }
         return;
       }
 
