@@ -331,6 +331,30 @@ window.KAIROX_RANKING = {
   ingresos: {
     id: "ingresos",
     titulo: "Top de ingresos",
-    personas: []
+    periodo: "Periodo 12-2026",
+    anio: 2026,
+    actualizado: "31 dic 2026",
+    personas: [
+      { nombre: "Alberto Carlos Medina Caballero", posicion: 1 },
+      { nombre: "Kevin Jasmany Meza Barrientos", posicion: 2 },
+      { nombre: "Samir Hernan Villanueva Ramos", posicion: 3 },
+      { nombre: "Changemaker E.I.R.L.", posicion: 4 },
+      { nombre: "Adrian Ward Gorbitz", posicion: 5 },
+      { nombre: "Sarais Flores Vasquez", posicion: 6 },
+      { nombre: "Freddy Pinedo Vasquez", posicion: 7 },
+      { nombre: "STL Network EIRL", posicion: 8 },
+      { nombre: "Cesar Augusto Castro Rivas", posicion: 9 },
+      { nombre: "Karina Margot Guerrero Rodriguez", posicion: 10 },
+      { nombre: "Heiddy Pinedo Vasquez", posicion: 11 },
+      { nombre: "Javier Herencia Zegarra", posicion: 12 },
+      { nombre: "Carlos Cayo San Martin Pinedo", posicion: 13 },
+      { nombre: "Bryan Roberth Bojorquez Maguiña", posicion: 14 },
+      { nombre: "Jhony Mejia Janampa", posicion: 15 },
+      { nombre: "Jesús Armando Depaz Coral", posicion: 16 },
+      { nombre: "María Angeles Sánchez Figueroa", posicion: 17 },
+      { nombre: "Edith Angélica Bojórquez Maguiña", posicion: 18 },
+      { nombre: "María Luisa Delgado Sequeiros", posicion: 19 },
+      { nombre: "Jeampier Cristopher Farromeque Ramirez", posicion: 20 }
+    ]
   }
 };
