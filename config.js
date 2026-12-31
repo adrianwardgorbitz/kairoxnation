@@ -51,7 +51,9 @@ window.kxBackupToSheet = function (name, email) {
 // Se muestra solo si value tiene contenido. No poner cifras aqui hasta que Adrian las apruebe.
 window.KAIROX_COUNTER = {
   headline: { value: 25000423, label: "bebidas" },
+  // Las semanas de entrenamiento suben +1 cada lunes: 780 en la semana del 28 dic 2026.
+  semanas: { base: 780, desde: "2026-12-28" },
   stats: [
-    { value: "780", label: "semanas de entrenamiento" }
+    { value: "780", label: "semanas de entrenamiento", auto: "semanas" }
   ]
 };

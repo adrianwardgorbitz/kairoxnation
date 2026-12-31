@@ -538,11 +538,22 @@
       unitEl.remove();
     }
 
+    var weeksCfg = cfg.semanas || null;
+    var weeksValue = function () {
+      if (!weeksCfg || !weeksCfg.desde) return null;
+      var start = Date.parse(weeksCfg.desde + 'T00:00:00+01:00');
+      if (isNaN(start)) return null;
+      var weeks = Math.floor((Date.now() - start) / 604800000);
+      if (weeks < 0) weeks = 0;
+      return String((weeksCfg.base || 0) + weeks);
+    };
+
     stats.forEach(function (stat) {
       var item = document.createElement("div");
       item.className = "counter-stat";
       var value = document.createElement("strong");
-      value.textContent = stat.value;
+      var shown = stat.auto === 'semanas' ? weeksValue() : null;
+      value.textContent = shown || stat.value;
       var label = document.createElement("span");
       label.textContent = stat.label || "";
       item.appendChild(value);
