@@ -10,7 +10,7 @@
   <meta property="og:title" content="Miércoles de Inteligencia Emocional | KairoX Nation">
   <meta property="og:description" content="Tu vida nunca más va a ser la misma. Ya no puedes decir que no sabías.">
   <meta property="og:url" content="https://kairoxnation.com/">
-  <!-- og:image omitido: flyer incrustado en assets-data.js, sin archivo en /assets -->
+  <meta property="og:image" content="https://kairoxnation.com/assets/flyer-jesus-de-paz.svg">
   <meta name="theme-color" content="#04121f">
   <link rel="icon" id="favicon" href="">
   <style>
@@ -132,7 +132,7 @@
           <p class="status" id="accessStatus" role="status" aria-live="polite"></p>
           <div class="times" id="times"></div>
         </article>
-        <article class="card flyer"><img id="flyer" alt="Flyer de Inteligencia Emocional con Jesús De Paz"></article>
+        <article class="card flyer"><img id="flyer" src="assets/flyer-jesus-de-paz.svg?v=20261231b" alt="Flyer de Inteligencia Emocional con Jesús De Paz"></article>
       </div>
     </div>
 
@@ -207,7 +207,7 @@
     const cfg = window.KAIROX_SESSION || {};
     const brevo = window.KAIROX_BREVO || {};
     const $ = id => document.getElementById(id);
-    if (window.KAIROX_ASSETS) { $('brandLogo').src = KAIROX_ASSETS.logo; $('favicon').href = KAIROX_ASSETS.logo; $('flyer').src = KAIROX_ASSETS.flyer; }
+    if (window.KAIROX_ASSETS) { $('brandLogo').src = KAIROX_ASSETS.logo; $('favicon').href = KAIROX_ASSETS.logo; }
 
     function nextSessionUtc(from = new Date()) {
       // La sesión es siempre miércoles 9:00 en Perú = 14:00 UTC (Perú no cambia de hora).

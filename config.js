@@ -8,7 +8,7 @@ window.KAIROX_SESSION = {
   // Solo sesión 6 ene 2027: código nuevo por emisión en directo. Demás miércoles: ztt-kfdf-tpn.
   meetUrl: "https://meet.google.com/voz-svjn-kmo",
   streamUrl: "https://stream.meet.google.com/stream/707bb752-ca8e-4281-addb-4f8f18319f81",
-  flyer: "", // incrustado en assets-data.js (KAIROX_ASSETS.flyer)
+  flyer: "assets/flyer-jesus-de-paz.svg?v=20261231b", // archivo real en el repo, ruta pública
   youtubeUrl: "https://www.youtube.com/channel/UCOI9FL3pfipc1tiRUuODx2g"
 };
 
