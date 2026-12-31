@@ -50,7 +50,7 @@ window.kxBackupToSheet = function (name, email) {
 // Contador de ventas acumuladas de arriba de la landing.
 // Se muestra solo si value tiene contenido. No poner cifras aqui hasta que Adrian las apruebe.
 window.KAIROX_COUNTER = {
-  value: "",
-  label: "Acumulado KairoX",
-  note: ""
+  value: "+25 millones",
+  label: "Bebidas",
+  note: "desde 2011"
 };
