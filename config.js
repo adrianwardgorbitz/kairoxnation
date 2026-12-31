@@ -44,3 +44,11 @@ window.kxBackupToSheet = function (name, email) {
   body.append((cfg.fields && cfg.fields.email) || 'entry.1', email);
   try { fetch(cfg.action, { method: 'POST', mode: 'no-cors', body: body }); } catch (e) {}
 };
+
+// Contador de ventas acumuladas de arriba de la landing.
+// Se muestra solo si value tiene contenido. No poner cifras aqui hasta que Adrian las apruebe.
+window.KAIROX_COUNTER = {
+  value: "",
+  label: "Acumulado KairoX",
+  note: ""
+};
