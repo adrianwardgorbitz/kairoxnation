@@ -20,7 +20,7 @@
     .navin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:900;letter-spacing:.02em}.brand img{height:40px;width:auto;object-fit:contain;background:none}.brand span{line-height:1;display:inline-block}.brand small{display:block;line-height:1;margin-top:2px;color:var(--teal);letter-spacing:.3em;font-size:.62rem;background:linear-gradient(90deg,#00d4ec,#007a99);-webkit-background-clip:text;background-clip:text;color:transparent}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 22px;background:linear-gradient(135deg,#00c8df,#007a99);color:white;font-weight:900;text-decoration:none;cursor:pointer;box-shadow:0 12px 34px rgba(0,180,200,.28);font-size:1rem}.btn:hover{filter:brightness(1.08)}.btn.secondary{background:rgba(255,255,255,.08);border:1px solid var(--line);box-shadow:none}.btn.small{padding:10px 16px;font-size:.92rem}
     .hero{padding:42px 0 34px}.eyebrow{display:inline-flex;border:1px solid var(--line);background:rgba(0,180,200,.12);color:#8ee9f7;border-radius:999px;padding:8px 13px;font-weight:800;font-size:.86rem}
-    h1{font-size:clamp(2.55rem,9vw,6.2rem);line-height:.94;letter-spacing:-.055em;margin:22px 0 16px;max-width:900px}h1 .accent{display:block;color:#19c7e8}.lead{font-size:clamp(1.12rem,3.4vw,1.55rem);color:var(--muted);max-width:760px;margin:0 0 26px}.lead strong{color:#fff}
+    h1{font-size:clamp(2.55rem,9vw,6.2rem);line-height:.94;letter-spacing:-.055em;margin:22px 0 16px;max-width:900px}h1 .accent{display:block;color:#19c7e8}h1 .kicker,h1 .title{display:inline}.lead{font-size:clamp(1.12rem,3.4vw,1.55rem);color:var(--muted);max-width:760px;margin:0 0 26px}.lead strong{color:#fff}
     .session{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:stretch;margin:30px 0}.card{background:linear-gradient(160deg,rgba(10,45,73,.94),rgba(5,27,45,.94));border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.28)}
     .speaker{font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:#8ee9f7;font-weight:900}.session h2{font-size:clamp(1.8rem,5vw,3rem);line-height:1.05;margin:8px 0}.sessionTitle{font-size:1.18rem;color:var(--muted);margin:0 0 18px}.date{font-weight:800;color:#dff7ff}
     .count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}.unit{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:16px;padding:13px 6px;text-align:center}.unit b{display:block;font-size:clamp(1.45rem,5vw,2.25rem);line-height:1}.unit span{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
@@ -33,7 +33,7 @@
     .loop{text-align:center}.loop p{max-width:760px;margin:0 auto 24px;color:var(--muted);font-size:1.12rem}.faq details{border-top:1px solid var(--line);padding:18px 0}.faq summary{cursor:pointer;font-weight:900;font-size:1.08rem}.faq p{color:var(--muted)}
     footer{border-top:1px solid var(--line);padding:30px 0 96px;color:var(--muted)}footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
     .mobilebar{display:none;position:fixed;left:14px;right:14px;bottom:14px;z-index:30}.mobilebar a{width:100%}
-    @media(max-width:820px){.session,.formwrap{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.flyer{min-height:0}.flyer img{aspect-ratio:9/13}.hero{padding-top:28px}.mobilebar{display:block}.nav .btn{display:none}h1{font-size:1.45rem;letter-spacing:-.03em}h1 .accent{font-size:1.45rem}}
+    @media(max-width:820px){.session,.formwrap{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.flyer{min-height:0}.flyer img{aspect-ratio:9/13}.hero{padding-top:28px}.mobilebar{display:block}.nav .btn{display:none}h1{font-size:1.4rem;letter-spacing:-.03em}h1 .kicker{display:block;font-size:.85rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#8ee9f7;margin-bottom:6px}h1 .title{display:block}h1 .accent{font-size:1rem;letter-spacing:0;margin-top:8px;font-weight:800}}
   </style>
 </head>
 <body>
@@ -45,7 +45,7 @@
   <main id="inicio" class="wrap">
     <div class="hero">
       <span class="eyebrow">Entrenamiento semanal en vivo · Google Meet</span>
-      <h1>Miércoles de Inteligencia Emocional <span class="accent">Tu vida nunca más va a ser la misma.</span></h1>
+      <h1><span class="kicker">Miércoles de</span> <span class="title">Inteligencia Emocional</span> <span class="accent">Tu vida nunca más va a ser la misma.</span></h1>
       <p class="lead"><strong>Ya no puedes decir que no sabías.</strong> Cada miércoles trabajamos la mente que sostiene tus decisiones, tu liderazgo y tu negocio.</p>
 
       <div class="session">
