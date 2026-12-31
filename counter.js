@@ -154,7 +154,7 @@
       var updatePacedHeadline = function () {
         headlinePainter(pacedHeadlineValue(headline.pace, headline.value, Date.now()));
       };
-      window.setInterval(updatePacedHeadline, 60000);
+      window.setInterval(updatePacedHeadline, 1000);
       document.addEventListener('visibilitychange', updatePacedHeadline);
     }
   } else {
