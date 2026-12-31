@@ -125,8 +125,8 @@
             <div class="unit"><b id="seconds">0</b><span>Segundos</span></div>
           </div>
           <div class="actions">
-            <a class="btn" data-access-link href="#registro">Registrarme</a>
-            <a class="btn secondary" id="calendarBtn" href="#" target="_blank" rel="noopener">Añadir al calendario</a>
+            <a class="btn" id="calendarBtn" href="#" target="_blank" rel="noopener">Añadir al calendario</a>
+            <a class="btn secondary" id="youtubeBtnHero" href="https://www.youtube.com/channel/UCOI9FL3pfipc1tiRUuODx2g" target="_blank" rel="noopener">Canal de YouTube</a>
             <a class="btn secondary disabled" id="streamBtn" href="#registro" aria-disabled="true">Emisión abre 1 h antes</a>
           </div>
           <p class="status" id="accessStatus" role="status" aria-live="polite"></p>
@@ -238,7 +238,7 @@
     $('speaker').textContent = speaker;
     $('sessionTitle').textContent = '“' + title + '”';
     $('sessionDate').textContent = new Intl.DateTimeFormat('es', {timeZone:'Europe/Madrid', weekday:'long', day:'numeric', month:'long', year:'numeric'}).format(startsAt).replace(/,\s*/, ' ').replace(/^./, c => c.toUpperCase());
-    if (cfg.youtubeUrl) $('youtubeBtn').href = cfg.youtubeUrl;
+    if (cfg.youtubeUrl) { $('youtubeBtn').href = cfg.youtubeUrl; $('youtubeBtnHero').href = cfg.youtubeUrl; }
     if (!cfg.streamUrl) $('streamBtn').style.display = 'none';
 
     const zones = [['California','America/Los_Angeles'],['MX/GT','America/Mexico_City'],['PE/CO/MIA/NY','America/Lima'],['CL/AR','America/Santiago'],['España','Europe/Madrid']];
@@ -249,11 +249,12 @@
 
     const end = new Date(startsAt.getTime() + (cfg.durationMinutes || 60) * 60000);
     const stamp = d => d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-    $('calendarBtn').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    const calendarHref = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
       + '&text=' + encodeURIComponent('Inteligencia Emocional KairoX Nation — ' + speaker)
       + '&dates=' + stamp(startsAt) + '/' + stamp(end)
       + '&details=' + encodeURIComponent(title + '\nLa sala abre 1 hora antes en https://kairoxnation.com/#registro')
       + '&location=' + encodeURIComponent('https://kairoxnation.com/#registro');
+    $('calendarBtn').href = calendarHref;
 
 
     const accessOpensAt = new Date(startsAt.getTime() - 60 * 60000);
@@ -266,6 +267,9 @@
     function refreshAccess() {
       const open = accessOpen();
       document.querySelectorAll('[data-access-link]').forEach(a => { a.textContent = open ? 'Acceder ahora' : 'Registrarme'; });
+      const calendar = $('calendarBtn');
+      calendar.textContent = open ? 'Acceder ahora' : 'Añadir al calendario';
+      calendar.href = open && cfg.meetUrl ? cfg.meetUrl : calendarHref;
       $('accessBtn').textContent = open ? 'Acceder' : 'Registrarme';
       const stream = $('streamBtn');
       if (cfg.streamUrl) {
