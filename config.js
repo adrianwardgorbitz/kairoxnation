@@ -52,7 +52,7 @@ window.kxBackupToSheet = function (name, email) {
 window.KAIROX_COUNTER = {
   headline: { value: 25000423, label: "bebidas" },
   note: "Desde 2011",
-  // Las semanas de entrenamiento suben +1 cada lunes: 780 en la semana del 28 dic 2026.
+  // Las semanas de entrenamiento suben +1 cada lunes: 791 en la semana del 28 dic 2026 (792 el 4 ene 2027).
   semanas: { base: 791, desde: "2026-12-28" },
   stats: [
     { value: "791", label: "semanas de entrenamiento", auto: "semanas" }
