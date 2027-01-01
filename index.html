@@ -247,7 +247,7 @@
   <iframe name="brevo-frame" title="Registro Brevo" hidden></iframe>
 
   <script src="assets-data.js"></script>
-  <script src="config.js?v=20261231d"></script>
+  <script src="config.js?v=20270101a"></script>
   <script>
     const cfg = window.KAIROX_SESSION || {};
     const brevo = window.KAIROX_BREVO || {};
@@ -391,11 +391,6 @@
     function send(name, email, consent, country) {
       const cfg = window.KAIROX_BREVO || {};
       if (!cfg.action) return false;
-      const form = document.createElement('form');
-      form.method = cfg.method || 'POST';
-      form.action = cfg.action;
-      form.target = 'brevo-frame';
-      form.style.display = 'none';
       const values = {
         [cfg.fields?.name || 'NOMBRE']: name,
         [cfg.fields?.email || 'EMAIL']: email,
@@ -403,6 +398,19 @@
         [cfg.fields?.consent || 'OPT_IN']: consent ? '1' : '0',
         ...(cfg.hidden || {})
       };
+      // keepalive: el envio sobrevive a la redireccion a la sala (antes se cortaba).
+      try {
+        const body = new URLSearchParams();
+        Object.entries(values).forEach(([key, value]) => body.append(key, value));
+        fetch(cfg.action, { method: cfg.method || 'POST', mode: 'no-cors', body, keepalive: true });
+        return true;
+      } catch (e) {}
+      // Respaldo: formulario oculto en el iframe si fetch no esta disponible.
+      const form = document.createElement('form');
+      form.method = cfg.method || 'POST';
+      form.action = cfg.action;
+      form.target = 'brevo-frame';
+      form.style.display = 'none';
       Object.entries(values).forEach(([key, value]) => {
         const input = document.createElement('input');
         input.type = 'hidden'; input.name = key; input.value = value;
@@ -426,6 +434,7 @@
     function lastRegistered() { try { return localStorage.getItem('kx_registrado_email') || ''; } catch (e) { return ''; } }
     function markRegistered(email) { try { localStorage.setItem('kx_registrado_email', String(email).toLowerCase()); } catch (e) {} }
     let popSending = false;
+    const sentThisSession = new Set();
 
     $id('popForm').addEventListener('submit', event => {
       event.preventDefault();
@@ -442,7 +451,8 @@
       if (!name) { status.textContent = 'Pon tu nombre, por favor.'; $id('popName').focus(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = 'Ese correo no parece válido.'; $id('popEmail').focus(); return; }
 
-      if (consent && lastRegistered() === email.toLowerCase()) {
+      const alreadySent = sentThisSession.has(email.toLowerCase()) || lastRegistered() === email.toLowerCase();
+      if (consent && alreadySent) {
         showRegistered(status, 'pop-status', 'No hace falta que lo env\u00EDes otra vez.');
         $id('popBtn').disabled = true;
         $id('popBtn').textContent = '\u2713 Registrado';
@@ -457,6 +467,7 @@
         $id('popBtn').textContent = 'Enviando…';
         $id('popForm').setAttribute('aria-busy', 'true');
         markRegistered(email);
+        sentThisSession.add(email.toLowerCase());
         saved = send(name, email, true, country);
         if (saved) {
           if (window.kxBackupToSheet) window.kxBackupToSheet(name, email);
@@ -480,7 +491,7 @@
       if (saved) {
         status.textContent = 'Registro guardado. Te estamos llevando a la sala…';
         $id('popBtn').disabled = true;
-        setTimeout(() => { if (meet) window.location.href = meet; }, 900);
+        setTimeout(() => { if (meet) window.location.href = meet; }, 1600);
       } else {
         status.textContent = 'La sala ya está abierta. Marca la casilla para guardar tu registro y entrar.';
       }

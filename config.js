@@ -44,7 +44,8 @@ window.kxBackupToSheet = function (name, email) {
   var body = new URLSearchParams();
   body.append((cfg.fields && cfg.fields.name) || 'entry.0', name);
   body.append((cfg.fields && cfg.fields.email) || 'entry.1', email);
-  try { fetch(cfg.action, { method: 'POST', mode: 'no-cors', body: body }); } catch (e) {}
+  // keepalive: el respaldo no se pierde si la pagina navega a la sala justo despues.
+  try { fetch(cfg.action, { method: 'POST', mode: 'no-cors', body: body, keepalive: true }); } catch (e) {}
 };
 
 // Contador de ventas acumuladas de arriba de la landing.
