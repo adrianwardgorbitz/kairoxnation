@@ -44,7 +44,7 @@
 
 window.KAIROX_RANKING = {
   periodo: "Periodo 13-2026 · semanas 49-52",
-  actualizado: "1 ene 2027",
+  actualizado: "2 ene 2027",
   tablas: [
     {
       id: "ventas",
@@ -76,11 +76,11 @@ window.KAIROX_RANKING = {
         { nombre: "Alejandra Ulloa Peña", dato: "754 QV", posicionAnterior: 22 },
         { nombre: "Abel Barzola Osorio", dato: "750 QV", posicionAnterior: 23 },
         { nombre: "Luz Beatriz Caqui Inga", dato: "730 QV", posicionAnterior: 24 },
-        { nombre: "Juan Humberto Quispe Giovannetti Eirl", dato: "720 QV", posicionAnterior: 25 },
-        { nombre: "Socorro Margarita Llanos Roncal", dato: "720 QV", posicionAnterior: 26 },
-        { nombre: "Andrea Ortiz", dato: "715 QV", posicionAnterior: 27 },
-        { nombre: "Oscar Hugo Mori Celiz", dato: "705 QV", posicionAnterior: 28 },
-        { nombre: "William Cconohuilca Rocca", dato: "696 QV", posicionAnterior: 29 }
+        { nombre: "Leydi Yessica Flores Maravi", dato: "723 QV", posicionAnterior: null },
+        { nombre: "Juan Humberto Quispe Giovannetti Eirl", dato: "720 QV", posicionAnterior: 26 },
+        { nombre: "Socorro Margarita Llanos Roncal", dato: "720 QV", posicionAnterior: 27 },
+        { nombre: "Andrea Ortiz", dato: "715 QV", posicionAnterior: 28 },
+        { nombre: "Oscar Hugo Mori Celiz", dato: "705 QV", posicionAnterior: 29 }
       ]
     },
     {
